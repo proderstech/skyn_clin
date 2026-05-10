@@ -1,0 +1,116 @@
+import React, { useState } from 'react';
+
+const ConsultationPage = () => {
+    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [formData, setFormData] = useState({
+        fullName: '',
+        phone: '',
+        email: '',
+        service: '',
+        preferredDate: '',
+        preferredTime: '',
+        message: ''
+    });
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // Here you would typically send the data to your backend
+        console.log('Form Submitted:', formData);
+        setIsSubmitted(true);
+    };
+
+    return (
+        <div className="consultation-page" style={{ paddingTop: '80px', minHeight: '100vh', backgroundColor: 'var(--color-background)' }}>
+            <section className="section-padding">
+                <div className="container" style={{ maxWidth: '800px' }}>
+                    
+                    {!isSubmitted ? (
+                        <div className="glass-card" style={{ padding: '3rem' }}>
+                            <div className="text-center mb-5">
+                                <h1 className="mb-2">Book Your Free Consultation</h1>
+                                <p style={{ color: 'var(--color-text-light)' }}>Take the first step towards your aesthetic goals. Fill out the form below and our team will contact you to confirm your appointment.</p>
+                            </div>
+
+                            <form onSubmit={handleSubmit}>
+                                <div className="grid-2">
+                                    <div className="form-group">
+                                        <label className="form-label" htmlFor="fullName">Full Name *</label>
+                                        <input type="text" id="fullName" name="fullName" className="form-control" value={formData.fullName} onChange={handleChange} required />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label" htmlFor="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" className="form-control" value={formData.phone} onChange={handleChange} required />
+                                    </div>
+                                </div>
+
+                                <div className="grid-2">
+                                    <div className="form-group">
+                                        <label className="form-label" htmlFor="email">Email Address *</label>
+                                        <input type="email" id="email" name="email" className="form-control" value={formData.email} onChange={handleChange} required />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label" htmlFor="service">Service Interested In</label>
+                                        <select id="service" name="service" className="form-control" value={formData.service} onChange={handleChange}>
+                                            <option value="">Select a service...</option>
+                                            <option value="laser">Laser Hair Removal</option>
+                                            <option value="facial">Advanced Facials</option>
+                                            <option value="skin">Skin Treatments</option>
+                                            <option value="hair">Luxury Hair Cutting</option>
+                                            <option value="brows">HD Eyebrows</option>
+                                            <option value="waxing">Premium Waxing</option>
+                                            <option value="injectables">Aesthetic Injectables</option>
+                                            <option value="other">Other</option>
+                                            <option value="unsure">Not Sure Yet</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div className="grid-2">
+                                    <div className="form-group">
+                                        <label className="form-label" htmlFor="preferredDate">Preferred Date</label>
+                                        <input type="date" id="preferredDate" name="preferredDate" className="form-control" value={formData.preferredDate} onChange={handleChange} />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label" htmlFor="preferredTime">Preferred Time</label>
+                                        <select id="preferredTime" name="preferredTime" className="form-control" value={formData.preferredTime} onChange={handleChange}>
+                                            <option value="">Select a time...</option>
+                                            <option value="morning">Morning (9am - 12pm)</option>
+                                            <option value="afternoon">Afternoon (12pm - 4pm)</option>
+                                            <option value="evening">Evening (4pm - 7pm)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div className="form-group">
+                                    <label className="form-label" htmlFor="message">Additional Message</label>
+                                    <textarea id="message" name="message" className="form-control" placeholder="Tell us about your goals or any specific concerns..." value={formData.message} onChange={handleChange}></textarea>
+                                </div>
+
+                                <div className="text-center mt-4">
+                                    <button type="submit" className="btn btn-primary" style={{ width: '100%', maxWidth: '300px' }}>Book Free Consultation</button>
+                                </div>
+                            </form>
+                        </div>
+                    ) : (
+                        <div className="glass-card text-center" style={{ padding: '5rem 2rem' }}>
+                            <div style={{ fontSize: '4rem', color: 'var(--color-whatsapp)', marginBottom: '1rem' }}>✓</div>
+                            <h2 className="mb-3">Request Received</h2>
+                            <p className="mb-4" style={{ color: 'var(--color-text-light)', maxWidth: '500px', margin: '0 auto 2rem' }}>
+                                Thank you for reaching out, {formData.fullName}. Your free consultation request has been submitted successfully. 
+                                A member of our concierge team will contact you shortly to confirm your appointment details.
+                            </p>
+                            <button onClick={() => window.location.href='/'} className="btn btn-outline">Return to Home</button>
+                        </div>
+                    )}
+                    
+                </div>
+            </section>
+        </div>
+    );
+};
+
+export default ConsultationPage;
