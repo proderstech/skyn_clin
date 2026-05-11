@@ -1,6 +1,30 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
+    const [sliderPosition, setSliderPosition] = useState(50);
+
+    return (
+        <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: '10px' }}>
+            <img src={afterImage} alt="After" style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', top: 0, left: 0 }} />
+            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}>
+                <img src={beforeImage} alt="Before" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </div>
+            <div style={{ position: 'absolute', top: '1rem', left: '1rem', background: 'rgba(255,255,255,0.9)', padding: '0.2rem 1rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold', zIndex: 2 }}>Before</div>
+            <div style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.9)', padding: '0.2rem 1rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--color-accent)', zIndex: 2 }}>After</div>
+            <input type="range" min="0" max="100" value={sliderPosition} onChange={(e) => setSliderPosition(e.target.value)} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'ew-resize', zIndex: 3 }} />
+            <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${sliderPosition}%`, width: '2px', backgroundColor: 'white', transform: 'translateX(-50%)', pointerEvents: 'none', zIndex: 2, boxShadow: '0 0 5px rgba(0,0,0,0.3)' }}>
+                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '30px', height: '30px', backgroundColor: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 5px rgba(0,0,0,0.3)' }}>
+                    <div style={{ display: 'flex', gap: '4px' }}>
+                        <div style={{ width: 0, height: 0, borderTop: '4px solid transparent', borderBottom: '4px solid transparent', borderRight: '4px solid var(--color-accent)' }}></div>
+                        <div style={{ width: 0, height: 0, borderTop: '4px solid transparent', borderBottom: '4px solid transparent', borderLeft: '4px solid var(--color-accent)' }}></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 const HomePage = () => {
     const [activeFaq, setActiveFaq] = useState(null);
 
@@ -29,10 +53,10 @@ const HomePage = () => {
             <section className="hero">
                 <div className="container">
                     <div className="hero-content">
-                        <h1 className="hero-title">Book Your Free Cosmetic Consultation Today</h1>
+                        <h1 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. Laser and Aesthetics <strong>Staines</strong></h1>
                         <p className="hero-subtitle">
-                            Experience London's premier destination for luxury aesthetics. 
-                            Enhancing your natural beauty with trusted, bespoke treatments.
+                            A female only clinic based in a private home setting delivering regenerative skin treatments, blemish removal, subtle aesthetic enhancements and laser hair removal in the heart of
+                            <br></br>Stanwell, Staines.
                         </p>
                         <div className="hero-buttons">
                             <Link to="/consultation" className="btn btn-primary">Book Free Consultation</Link>
@@ -40,9 +64,9 @@ const HomePage = () => {
                         </div>
                     </div>
                 </div>
-                <img 
-                    src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=1200" 
-                    alt="Luxury Clinic" 
+                <img
+                    src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=1200"
+                    alt="Luxury Clinic"
                     className="hero-image"
                 />
             </section>
@@ -51,38 +75,60 @@ const HomePage = () => {
             <section className="section-padding bg-light" style={{ paddingBottom: '3rem' }}>
                 <div className="container">
                     <div className="text-center mb-5">
-                        <h2 className="mb-2">Our Signature Services</h2>
+                        <h2 className="mb-2">Signature Services</h2>
                         <p style={{ color: 'var(--color-text-light)' }}>Tailored treatments for your aesthetic goals</p>
                     </div>
 
-                    <div className="grid-3">
-                        {[
-                            { title: 'Laser Hair Removal', img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=600', desc: 'Permanent reduction with medical-grade lasers.' },
-                            { title: 'Advanced Facials', img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=600', desc: 'Rejuvenate and restore your youthful glow.' },
-                            { title: 'Skin Treatments', img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=600', desc: 'Bespoke solutions for acne, pigmentation & aging.' }
-                        ].map((service, index) => (
-                            <div className="premium-card service-card" key={index}>
-                                <div className="service-card-img-wrap">
-                                    <img src={service.img} alt={service.title} className="service-card-img" />
-                                </div>
-                                <div className="service-card-body">
-                                    <h3 className="service-card-title">{service.title}</h3>
-                                    <p className="service-card-desc">{service.desc}</p>
-                                    <div className="service-card-footer">
-                                        <Link to="/services" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.8rem', borderRadius: '50px' }}>Explore</Link>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+                    <div className="services-list text-center" style={{ maxWidth: '600px', margin: '0 auto' }}>
+                        <ul style={{ listStyle: 'none', padding: 0 }}>
+                            {[
+                                'Laser Hair Removal',
+                                'Electrolysis',
+                                'Skin tag and DPN Removal',
+                                'Pigmentation and scar',
+                                'Skin Tightening',
+                                'Back rejuvenation'
+                            ].map((item, index) => (
+                                <li key={index} style={{
+                                    fontSize: '1.5rem',
+                                    padding: '1.2rem 0',
+                                    borderBottom: index === 5 ? 'none' : '1px solid rgba(0,0,0,0.05)',
+                                    fontFamily: 'var(--font-heading)',
+                                    color: 'var(--color-text)'
+                                }}>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                    
-                    <div className="text-center" style={{ marginTop: '5rem' }}>
+
+                    <div className="text-center" style={{ marginTop: '3rem' }}>
                         <Link to="/services" className="btn btn-primary">View All Services</Link>
                     </div>
                 </div>
             </section>
 
-            {/* 3. Why Choose Us */}
+            {/* 3. Results Gallery (Before/After placeholder) */}
+            <section className="section-padding" style={{ backgroundColor: 'var(--color-secondary)' }}>
+                <div className="container">
+                    <div className="text-center mb-5">
+                        <h2>Real Results</h2>
+                        <p style={{ color: 'var(--color-text-light)' }}>Swipe to see the SkynClin difference</p>
+                    </div>
+                    <div style={{ display: 'flex', overflowX: 'auto', gap: '2rem', paddingBottom: '1rem', scrollSnapType: 'x mandatory', scrollbarWidth: 'thin' }}>
+                        {[1, 2, 3, 4, 5].map((item) => (
+                            <div key={item} className="premium-card" style={{ flex: '0 0 320px', scrollSnapAlign: 'start', position: 'relative', height: '350px', backgroundColor: '#eaeaea', padding: 0 }}>
+                                <BeforeAfterSlider 
+                                    beforeImage="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=400&h=400"
+                                    afterImage="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=400&h=400"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 4. Why Choose Us */}
             <section className="section-padding" style={{ paddingTop: '3rem' }}>
                 <div className="container">
                     <div className="grid-2 align-items-center">
@@ -90,9 +136,9 @@ const HomePage = () => {
                             <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&q=80&w=800" alt="Clinic Team" style={{ width: '100%', height: '500px', objectFit: 'cover' }} />
                         </div>
                         <div style={{ padding: '2rem' }}>
-                            <h2 className="mb-3">Why Choose SkynClin?</h2>
+                            <h2 className="mb-3">Why Choose SKYN.CLIN?</h2>
                             <p className="mb-4" style={{ color: 'var(--color-text-light)' }}>
-                                We combine medical expertise with an artistic eye to deliver stunning, natural-looking results. 
+                                We combine medical expertise with an artistic eye to deliver stunning, natural-looking results.
                                 Our boutique clinic in London offers a sanctuary of luxury and privacy.
                             </p>
                             <ul style={{ listStyle: 'none' }}>
@@ -111,25 +157,6 @@ const HomePage = () => {
                                 <Link to="/about" className="btn btn-outline">Read Our Story</Link>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* 4. Results Gallery (Before/After placeholder) */}
-            <section className="section-padding" style={{ backgroundColor: 'var(--color-secondary)' }}>
-                <div className="container">
-                    <div className="text-center mb-5">
-                        <h2>Real Results</h2>
-                        <p style={{ color: 'var(--color-text-light)' }}>Swipe to see the SkynClin difference</p>
-                    </div>
-                    <div className="grid-3">
-                        {[1, 2, 3].map((item) => (
-                            <div key={item} className="premium-card" style={{ position: 'relative', height: '300px', backgroundColor: '#eaeaea' }}>
-                                <div style={{ position: 'absolute', top: '1rem', left: '1rem', background: 'rgba(255,255,255,0.9)', padding: '0.2rem 1rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>Before</div>
-                                <div style={{ position: 'absolute', bottom: '1rem', right: '1rem', background: 'rgba(255,255,255,0.9)', padding: '0.2rem 1rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--color-accent)' }}>After</div>
-                                <img src={`https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=400&h=300`} alt="Result" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
-                            </div>
-                        ))}
                     </div>
                 </div>
             </section>
@@ -158,16 +185,16 @@ const HomePage = () => {
                     <div>
                         {faqs.map((faq, index) => (
                             <div key={index} style={{ borderBottom: '1px solid #eaeaea', padding: '1.5rem 0' }}>
-                                <button 
+                                <button
                                     onClick={() => toggleFaq(index)}
                                     style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', fontSize: '1.1rem', fontWeight: '500', color: 'var(--color-text)' }}
                                 >
                                     {faq.question}
                                     <span style={{ fontSize: '1.5rem', color: 'var(--color-accent)', transform: activeFaq === index ? 'rotate(45deg)' : 'none', transition: 'transform 0.3s' }}>+</span>
                                 </button>
-                                <div style={{ 
-                                    maxHeight: activeFaq === index ? '200px' : '0', 
-                                    overflow: 'hidden', 
+                                <div style={{
+                                    maxHeight: activeFaq === index ? '200px' : '0',
+                                    overflow: 'hidden',
                                     transition: 'max-height 0.3s ease',
                                     color: 'var(--color-text-light)',
                                     marginTop: activeFaq === index ? '1rem' : '0'

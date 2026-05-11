@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
   /* Soft Luxury Color Palette */
@@ -20,7 +20,7 @@
   --color-whatsapp: #25D366;
 
   /* Typography */
-  --font-heading: 'Playfair Display', serif;
+  --font-heading: 'Cormorant Garamond', serif;
   --font-body: 'Inter', sans-serif;
 
   /* Elevations / Shadows */
@@ -492,17 +492,24 @@ textarea.form-control {
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.2;
   margin-bottom: 1.5rem;
   color: var(--color-text);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.hero-title strong {
+  font-weight: 700;
+  color: var(--color-accent);
 }
 
 .hero-subtitle {
   font-size: 1.1rem;
   color: var(--color-text-light);
   margin-bottom: 2.5rem;
-  max-width: 500px;
+  max-width: 600px;
 }
 
 .hero-buttons {

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import logoImg from '../assets/images/LOGO.png';
 
 const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -31,8 +32,8 @@ const Header = () => {
     return (
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container nav-container">
-                <Link to="/" className="logo">
-                    SkynClin.
+                <Link to="/" className="logo" style={{ display: 'flex', alignItems: 'center' }}>
+                    <img src={logoImg} alt="SkynClin Logo" style={{ maxHeight: '150px', width: 'auto' }} />
                 </Link>
 
                 {/* Desktop Nav */}

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const ConsultationPage = () => {
+    const location = useLocation();
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '',
@@ -11,6 +13,19 @@ const ConsultationPage = () => {
         preferredTime: '',
         message: ''
     });
+
+    useEffect(() => {
+        if (location.state && location.state.serviceCategory) {
+            const cat = location.state.serviceCategory;
+            let selectedService = '';
+            if (cat.includes('Laser Hair Removal')) {
+                selectedService = 'Laser Hair Removal';
+            } else {
+                selectedService = cat;
+            }
+            setFormData(prev => ({ ...prev, service: selectedService }));
+        }
+    }, [location]);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -56,15 +71,16 @@ const ConsultationPage = () => {
                                         <label className="form-label" htmlFor="service">Service Interested In</label>
                                         <select id="service" name="service" className="form-control" value={formData.service} onChange={handleChange}>
                                             <option value="">Select a service...</option>
-                                            <option value="laser">Laser Hair Removal</option>
-                                            <option value="facial">Advanced Facials</option>
-                                            <option value="skin">Skin Treatments</option>
-                                            <option value="hair">Luxury Hair Cutting</option>
-                                            <option value="brows">HD Eyebrows</option>
-                                            <option value="waxing">Premium Waxing</option>
-                                            <option value="injectables">Aesthetic Injectables</option>
-                                            <option value="other">Other</option>
-                                            <option value="unsure">Not Sure Yet</option>
+                                            <option value="Laser Hair Removal">Laser Hair Removal</option>
+                                            <option value="Skin Treatments">Skin Treatments</option>
+                                            <option value="Back Treatments">Back Treatments</option>
+                                            <option value="Skin Injectables">Skin Injectables</option>
+                                            <option value="Anti Wrinkle + Fillers">Anti Wrinkle + Fillers</option>
+                                            <option value="Electrolysis Hair Removal">Electrolysis Hair Removal</option>
+                                            <option value="Skin Blemish Removal">Skin Blemish Removal</option>
+                                            <option value="Consultation">Consultation</option>
+                                            <option value="Other">Other</option>
+                                            <option value="Not Sure Yet">Not Sure Yet</option>
                                         </select>
                                     </div>
                                 </div>
