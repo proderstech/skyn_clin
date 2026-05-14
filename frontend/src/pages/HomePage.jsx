@@ -85,36 +85,32 @@ const HomePage = () => {
             </section>
 
             {/* 2. Featured Services */}
-            <section className="section-padding signature-section" style={{ backgroundColor: 'var(--color-primary)' }}>
+            <section className="section-padding signature-section" style={{ backgroundColor: '#F2EAE1' }}>
                 <div className="container">
                     <div className="text-center mb-5">
-                        <h2 className="mb-2">Signature Treatments</h2>
+                        <h2 className="signature-title">Signature <strong>Treatments</strong></h2>
                     </div>
 
-                    <div className="services-list text-center" style={{ maxWidth: '600px', margin: '0 auto' }}>
-                        <ul style={{ listStyle: 'none', padding: 0 }}>
+                    <div className="services-list" style={{ maxWidth: '600px', margin: '0 auto' }}>
+                        <ul>
                             {[
-                                'Laser Hair Removal',
-                                'Electrolysis',
-                                'Skin tag and DPN Removal',
-                                'Pigmentation and scar',
-                                'Skin Tightening',
-                                'Back rejuvenation'
+                                'ACNE SCAR TREATMENT',
+                                'HAIR LOSS TREATMENT',
+                                'UNDER EYE REJUVENATION',
+                                'SKIN TIGHTENING & FIRMING',
+                                'PIGMENTATION & ROSACEA'
                             ].map((item, index) => (
-                                <li key={index} style={{
-                                    fontSize: '1.5rem',
-                                    padding: '1.2rem 0',
-                                    borderBottom: index === 5 ? 'none' : '1px solid rgba(0,0,0,0.05)',
-                                    fontFamily: 'var(--font-heading)',
-                                    color: 'var(--color-text)'
-                                }}>
-                                    {item}
+                                <li key={index} className="signature-item">
+                                    <span>{item}</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" className="chevron-icon">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
                                 </li>
                             ))}
                         </ul>
                     </div>
 
-                    <div className="text-center" style={{ marginTop: '3rem' }}>
+                    <div className="text-center" style={{ marginTop: '3rem', display: 'none' }}>
                         <Link to="/services" className="btn btn-primary">View All Services</Link>
                     </div>
                 </div>
