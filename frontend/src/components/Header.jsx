@@ -20,7 +20,6 @@ const Header = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Close menu when route changes
     useEffect(() => {
         setIsMenuOpen(false);
     }, [location]);
@@ -33,7 +32,7 @@ const Header = () => {
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container nav-container">
                 <Link to="/" className="logo" style={{ display: 'flex', alignItems: 'center' }}>
-                    <img src={logoImg} alt="SkynClin Logo" style={{ maxHeight: '150px', width: 'auto' }} />
+                    <img src={logoImg} alt="SkynClin Logo" style={{ maxHeight: '100px', width: 'auto' }} />
                 </Link>
 
                 {/* Desktop Nav */}

@@ -7,17 +7,12 @@ const Footer = () => {
         <footer className="footer">
             <div className="container">
                 <div className="footer-grid">
-                    {/* Brand & Newsletter */}
+                    {/* Brand */}
                     <div className="footer-section">
-                        <img src={logoImg} alt="SkynClin Logo" className="logo mb-3" style={{ maxHeight: '150px', width: 'auto' }} />
-                        <p className="mb-4" style={{ color: 'var(--color-text-light)', fontSize: '0.9rem' }}>
+                        <img src={logoImg} alt="SkynClin Logo" className="logo mb-3" style={{ maxHeight: '110px', width: 'auto', filter: 'brightness(0) invert(1)' }} />
+                        <p className="mb-4" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem' }}>
                             Empowering you with the knowledge, confidence, and treatments needed to achieve radiant, healthy skin.
                         </p>
-                        <h5 className="footer-heading mb-2">Join Our Newsletter</h5>
-                        <form className="newsletter-form" style={{ display: 'flex', gap: '0.5rem' }}>
-                            <input type="email" placeholder="Email Address" className="form-control" style={{ padding: '0.8rem' }} required />
-                            <button type="submit" className="btn btn-primary" style={{ padding: '0.8rem 1.5rem' }}>Subscribe</button>
-                        </form>
                     </div>
 
                     {/* Quick Links */}
@@ -41,21 +36,15 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* Contact & Map */}
+                    {/* Contact */}
                     <div className="footer-section">
                         <h5 className="footer-heading">Contact Us</h5>
-                        <ul className="footer-links" style={{ color: 'var(--color-text-light)', fontSize: '0.95rem' }}>
+                        <ul className="footer-links" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.95rem' }}>
                             <li className="mb-2">Mountsfield Close, Stanwell,<br />Staines, GB, TW19 6AP</li>
                             <li className="mb-2">supreena@skynclin.info</li>
                             <li className="mb-2">07700 156621</li>
                         </ul>
                     </div>
-                </div>
-
-                <div className="trust-badges">
-                    <div className="trust-badge-item">✓ CQC Registered</div>
-                    <div className="trust-badge-item">✓ Award Winning Clinic</div>
-                    <div className="trust-badge-item">✓ 5-Star Google Reviews</div>
                 </div>
 
                 <div className="footer-bottom">

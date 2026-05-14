@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import heroImage from '../assets/hero_portrait.png';
+
 const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
     const [sliderPosition, setSliderPosition] = useState(50);
 
@@ -39,7 +41,7 @@ const HomePage = () => {
         },
         {
             question: "Are your treatments safe?",
-            answer: "Absolutely. All our treatments are performed by qualified medical professionals using FDA-approved equipment and premium products in a sterile, clinical environment."
+            answer: "Absolutely. All our treatments are performed by qualified professionals using FDA-approved equipment and premium products in a sterile, clinical environment."
         },
         {
             question: "How do I know which treatment is right for me?",
@@ -51,32 +53,42 @@ const HomePage = () => {
         <div className="home-page">
             {/* 1. Hero Section */}
             <section className="hero">
-                <div className="container">
-                    <div className="hero-content">
-                        <h1 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. Laser and Aesthetics <strong>Staines</strong></h1>
-                        <p className="hero-subtitle">
-                            A female only clinic based in a private home setting delivering regenerative skin treatments, blemish removal, subtle aesthetic enhancements and laser hair removal in the heart of
-                            <br></br>Stanwell, Staines.
+                <div className="hero-container">
+                    <div className="hero-content-wrapper">
+                        <h1 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. <br /> Laser and Aesthetics <strong>Staines</strong></h1>
+
+                        {/* Desktop Description */}
+                        <p className="hero-description desktop-only">
+                            A female only clinic based in a private home setting delivering regenerative skin treatments, blemish removal, subtle aesthetic enhancements and laser hair removal in the heart of Stanwell, Staines.
                         </p>
-                        <div className="hero-buttons">
-                            <Link to="/consultation" className="btn btn-primary">Book Free Consultation</Link>
-                            <a href="https://wa.me/447123456789" target="_blank" rel="noopener noreferrer" className="btn btn-outline">WhatsApp Now</a>
-                        </div>
+
+                        {/* Desktop Button */}
+                        <Link to="/consultation" className="hero-btn-appointment desktop-only">Book an Appointment</Link>
                     </div>
+
+                    <div className="hero-image-wrapper">
+                        <img
+                            src={heroImage}
+                            alt="Regenerative Aesthetics"
+                            className="hero-image-main"
+                        />
+                        {/* Mobile Button - Overlaying image */}
+                        <Link to="/consultation" className="hero-btn-appointment mobile-only overlay-btn">Book an Appointment</Link>
+                    </div>
+
+                    {/* Mobile Description */}
+                    <p className="hero-description mobile-only">
+                        A female only clinic based in a private home setting delivering regenerative skin treatments, blemish removal, subtle aesthetic enhancements and laser hair removal in the heart of
+                        Stanwell, Staines.
+                    </p>
                 </div>
-                <img
-                    src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=1200"
-                    alt="Luxury Clinic"
-                    className="hero-image"
-                />
             </section>
 
             {/* 2. Featured Services */}
-            <section className="section-padding bg-light" style={{ paddingBottom: '3rem' }}>
+            <section className="section-padding signature-section" style={{ backgroundColor: 'var(--color-primary)' }}>
                 <div className="container">
                     <div className="text-center mb-5">
-                        <h2 className="mb-2">Signature Services</h2>
-                        <p style={{ color: 'var(--color-text-light)' }}>Tailored treatments for your aesthetic goals</p>
+                        <h2 className="mb-2">Signature Treatments</h2>
                     </div>
 
                     <div className="services-list text-center" style={{ maxWidth: '600px', margin: '0 auto' }}>
@@ -108,17 +120,16 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* 3. Results Gallery (Before/After placeholder) */}
-            <section className="section-padding" style={{ backgroundColor: 'var(--color-secondary)' }}>
+            {/* 3. Results Gallery */}
+            <section className="section-padding" style={{ backgroundColor: '#FFFFFF' }}>
                 <div className="container">
                     <div className="text-center mb-5">
-                        <h2>Real Results</h2>
-                        <p style={{ color: 'var(--color-text-light)' }}>Swipe to see the SkynClin difference</p>
+                        <h2>Real Time Before & After</h2>
                     </div>
                     <div style={{ display: 'flex', overflowX: 'auto', gap: '2rem', paddingBottom: '1rem', scrollSnapType: 'x mandatory', scrollbarWidth: 'thin' }}>
                         {[1, 2, 3, 4, 5].map((item) => (
                             <div key={item} className="premium-card" style={{ flex: '0 0 320px', scrollSnapAlign: 'start', position: 'relative', height: '350px', backgroundColor: '#eaeaea', padding: 0 }}>
-                                <BeforeAfterSlider 
+                                <BeforeAfterSlider
                                     beforeImage="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=400&h=400"
                                     afterImage="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=400&h=400"
                                 />
@@ -131,10 +142,7 @@ const HomePage = () => {
             {/* 4. Why Choose Us */}
             <section className="section-padding" style={{ paddingTop: '3rem' }}>
                 <div className="container">
-                    <div className="grid-2 align-items-center">
-                        <div className="about-image-wrapper">
-                            <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&q=80&w=800" alt="Clinic Team" style={{ width: '100%', height: '500px', objectFit: 'cover' }} />
-                        </div>
+                    <div className="text-center" style={{ maxWidth: '800px', margin: '0 auto' }}>
                         <div style={{ padding: '2rem' }}>
                             <h2 className="mb-3">Why Choose SKYN.CLIN?</h2>
                             <p className="mb-4" style={{ color: 'var(--color-text-light)' }}>
@@ -143,7 +151,7 @@ const HomePage = () => {
                             </p>
                             <ul style={{ listStyle: 'none' }}>
                                 {[
-                                    'Doctor-led treatments',
+                                    'Expert-led treatments',
                                     'Award-winning clinic',
                                     'Premium, FDA-approved products',
                                     'Bespoke, personalized care'
@@ -162,9 +170,9 @@ const HomePage = () => {
             </section>
 
             {/* 5. Testimonials */}
-            <section className="section-padding">
+            <section className="section-padding" style={{ backgroundColor: '#FFFFFF' }}>
                 <div className="container text-center">
-                    <h2 className="mb-5">Client Experiences</h2>
+                    <h2 className="mb-5">What our Happy clients Say</h2>
                     <div className="glass-card" style={{ maxWidth: '800px', margin: '0 auto' }}>
                         <div style={{ color: 'var(--color-accent)', fontSize: '3rem', lineHeight: '1', marginBottom: '1rem' }}>"</div>
                         <h3 style={{ fontStyle: 'italic', marginBottom: '2rem', fontSize: '1.5rem', fontWeight: '400' }}>
@@ -176,45 +184,15 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* 6. FAQ */}
-            <section className="section-padding bg-light">
-                <div className="container" style={{ maxWidth: '800px' }}>
-                    <div className="text-center mb-5">
-                        <h2>Frequently Asked Questions</h2>
-                    </div>
-                    <div>
-                        {faqs.map((faq, index) => (
-                            <div key={index} style={{ borderBottom: '1px solid #eaeaea', padding: '1.5rem 0' }}>
-                                <button
-                                    onClick={() => toggleFaq(index)}
-                                    style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', fontSize: '1.1rem', fontWeight: '500', color: 'var(--color-text)' }}
-                                >
-                                    {faq.question}
-                                    <span style={{ fontSize: '1.5rem', color: 'var(--color-accent)', transform: activeFaq === index ? 'rotate(45deg)' : 'none', transition: 'transform 0.3s' }}>+</span>
-                                </button>
-                                <div style={{
-                                    maxHeight: activeFaq === index ? '200px' : '0',
-                                    overflow: 'hidden',
-                                    transition: 'max-height 0.3s ease',
-                                    color: 'var(--color-text-light)',
-                                    marginTop: activeFaq === index ? '1rem' : '0'
-                                }}>
-                                    {faq.answer}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
 
-            {/* 7. Final CTA */}
-            <section className="section-padding text-center" style={{ background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%)', color: 'white' }}>
+            {/* 7. Final CTA / Newsletter */}
+            <section className="section-padding text-center" style={{ backgroundColor: 'var(--color-accent)', color: 'white' }}>
                 <div className="container">
-                    <h2 style={{ color: 'white' }} className="mb-3">Ready to reveal your best self?</h2>
-                    <p className="mb-4" style={{ opacity: 0.9, maxWidth: '600px', margin: '0 auto 2rem' }}>
-                        Join thousands of satisfied clients who have transformed their confidence with SkynClin.
-                    </p>
-                    <Link to="/consultation" className="btn" style={{ backgroundColor: 'white', color: 'var(--color-accent)' }}>Book Your Free Consultation</Link>
+                    <h2 style={{ color: 'white' }} className="mb-4">Subscribe to the Skin Bulletin</h2>
+                    <div style={{ maxWidth: '500px', margin: '0 auto', display: 'flex', gap: '0.5rem' }}>
+                        <input type="email" placeholder="E-mail" style={{ flexGrow: 1, padding: '0.8rem', borderRadius: '4px', border: 'none' }} />
+                        <button className="btn" style={{ backgroundColor: 'white', color: 'var(--color-accent)', borderRadius: '4px', padding: '0.8rem 2rem' }}>Sign Up</button>
+                    </div>
                 </div>
             </section>
         </div>
