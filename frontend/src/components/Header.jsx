@@ -38,7 +38,7 @@ const Header = () => {
                 {/* Desktop Nav */}
                 <nav className="nav-links">
                     <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>Home</Link>
-                    <Link to="/services" className={`nav-link ${location.pathname === '/services' ? 'active' : ''}`}>Services</Link>
+                    <Link to="/services" className={`nav-link ${location.pathname === '/services' ? 'active' : ''}`}>Price List</Link>
                     <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About Us</Link>
                     <Link to="/consultation" className={`nav-link ${location.pathname === '/consultation' ? 'active' : ''}`}>Consultation</Link>
                 </nav>
@@ -53,7 +53,7 @@ const Header = () => {
                 <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
                     <button className="close-menu" onClick={toggleMenu}>&times;</button>
                     <Link to="/" className="nav-link" onClick={toggleMenu}>Home</Link>
-                    <Link to="/services" className="nav-link" onClick={toggleMenu}>Services</Link>
+                    <Link to="/services" className="nav-link" onClick={toggleMenu}>Price List</Link>
                     <Link to="/about" className="nav-link" onClick={toggleMenu}>About Us</Link>
                     <Link to="/consultation" className="nav-link" onClick={toggleMenu}>Consultation</Link>
                 </div>
