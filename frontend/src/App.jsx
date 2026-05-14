@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import AboutPage from './pages/AboutPage';
 import ConsultationPage from './pages/ConsultationPage';
+import TreatmentDetailPage from './pages/TreatmentDetailPage';
 
 /**
  * Main Application Component
@@ -24,6 +25,7 @@ const App = () => {
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/consultation" element={<ConsultationPage />} />
+            <Route path="/treatments/:id" element={<TreatmentDetailPage />} />
           </Routes>
         </main>
 

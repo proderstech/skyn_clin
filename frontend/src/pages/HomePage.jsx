@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import heroImage from '../assets/hero_portrait.png';
+import beforeAfterBeforeImage from '../assets/before-after-before.jpg';
+import beforeAfterAfterImage from '../assets/before-after-after.jpg';
 
 const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
     const [sliderPosition, setSliderPosition] = useState(50);
@@ -29,10 +31,24 @@ const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
 
 const HomePage = () => {
     const [activeFaq, setActiveFaq] = useState(null);
+    const [activeTreatment, setActiveTreatment] = useState(null);
 
     const toggleFaq = (index) => {
         setActiveFaq(activeFaq === index ? null : index);
     };
+
+    const toggleTreatment = (index) => {
+        setActiveTreatment(activeTreatment === index ? null : index);
+    };
+
+    const signatureTreatments = [
+        { id: 'laser-hair-removal', title: 'LASER HAIR REMOVAL', desc: 'Advanced laser technology for safe, effective, and long-lasting hair reduction on all skin types.' },
+        { id: 'electrolysis', title: 'ELECTROLYSIS', desc: 'The only FDA-approved method for permanent hair removal, suitable for all hair colors and types.' },
+        { id: 'skin-tag-dpn-removal', title: 'SKIN TAG AND DPN REMOVAL', desc: 'Safe and precise removal of skin tags, DPN, and minor skin blemishes for a smooth complexion.' },
+        { id: 'pigmentation-and-scar', title: 'PIGMENTATION AND SCAR', desc: 'Targeted treatments to fade dark spots, even out skin tone, and reduce the appearance of scarring.' },
+        { id: 'skin-tightening', title: 'SKIN TIGHTENING', desc: 'Non-invasive treatments to stimulate collagen, firm sagging skin, and restore youthful contours.' },
+        { id: 'back-rejuvenation', title: 'BACK REJUVENATION', desc: 'Comprehensive care for the back, addressing blemishes, congestion, and uneven texture for clear, glowing skin.' }
+    ];
 
     const faqs = [
         {
@@ -93,18 +109,29 @@ const HomePage = () => {
 
                     <div className="services-list" style={{ maxWidth: '600px', margin: '0 auto' }}>
                         <ul>
-                            {[
-                                'ACNE SCAR TREATMENT',
-                                'HAIR LOSS TREATMENT',
-                                'UNDER EYE REJUVENATION',
-                                'SKIN TIGHTENING & FIRMING',
-                                'PIGMENTATION & ROSACEA'
-                            ].map((item, index) => (
-                                <li key={index} className="signature-item">
-                                    <span>{item}</span>
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" className="chevron-icon">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
+                            {signatureTreatments.map((item, index) => (
+                                <li key={index} className="signature-item" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                                    <div 
+                                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}
+                                        onClick={() => toggleTreatment(index)}
+                                    >
+                                        <span>{item.title}</span>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" className="chevron-icon" style={{ transform: activeTreatment === index ? 'rotate(180deg)' : 'none' }}>
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div style={{
+                                        maxHeight: activeTreatment === index ? '200px' : '0',
+                                        overflow: 'hidden',
+                                        transition: 'max-height 0.3s ease',
+                                        marginTop: activeTreatment === index ? '1rem' : '0',
+                                        textAlign: 'left'
+                                    }}>
+                                        <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)', fontFamily: 'var(--font-body)', textTransform: 'none', letterSpacing: 'normal', marginBottom: '1rem' }}>
+                                            {item.desc}
+                                        </p>
+                                        <Link to={`/treatments/${item.id}`} className="btn btn-outline" style={{ padding: '0.6rem 1.5rem', fontSize: '0.8rem', backgroundColor: 'transparent', border: '1px solid #111', color: '#111' }}>View Treatment</Link>
+                                    </div>
                                 </li>
                             ))}
                         </ul>
@@ -126,8 +153,8 @@ const HomePage = () => {
                         {[1, 2, 3, 4, 5].map((item) => (
                             <div key={item} className="premium-card" style={{ flex: '0 0 320px', scrollSnapAlign: 'start', position: 'relative', height: '350px', backgroundColor: '#eaeaea', padding: 0 }}>
                                 <BeforeAfterSlider
-                                    beforeImage="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=400&h=400"
-                                    afterImage="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=400&h=400"
+                                    beforeImage={beforeAfterBeforeImage}
+                                    afterImage={beforeAfterAfterImage}
                                 />
                             </div>
                         ))}

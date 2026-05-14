@@ -71,13 +71,12 @@ const ConsultationPage = () => {
                                         <label className="form-label" htmlFor="service">Service Interested In</label>
                                         <select id="service" name="service" className="form-control" value={formData.service} onChange={handleChange}>
                                             <option value="">Select a service...</option>
-                                            <option value="Laser Hair Removal">Laser Hair Removal</option>
-                                            <option value="Skin Treatments">Skin Treatments</option>
-                                            <option value="Back Treatments">Back Treatments</option>
-                                            <option value="Skin Injectables">Skin Injectables</option>
-                                            <option value="Anti Wrinkle + Fillers">Anti Wrinkle + Fillers</option>
-                                            <option value="Electrolysis Hair Removal">Electrolysis Hair Removal</option>
-                                            <option value="Skin Blemish Removal">Skin Blemish Removal</option>
+                                            <option value="LASER HAIR REMOVAL">Laser Hair Removal</option>
+                                            <option value="ELECTROLYSIS">Electrolysis</option>
+                                            <option value="SKIN TAG AND DPN REMOVAL">Skin Tag and DPN Removal</option>
+                                            <option value="PIGMENTATION AND SCAR">Pigmentation and Scar</option>
+                                            <option value="SKIN TIGHTENING">Skin Tightening</option>
+                                            <option value="BACK REJUVENATION">Back Rejuvenation</option>
                                             <option value="Consultation">Consultation</option>
                                             <option value="Other">Other</option>
                                             <option value="Not Sure Yet">Not Sure Yet</option>
