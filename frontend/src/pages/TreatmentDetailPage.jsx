@@ -23,7 +23,7 @@ const treatmentsData = {
         intro: 'Advanced laser technology for safe, effective, and long-lasting hair reduction on all skin types.',
         description: [
             'Say goodbye to the hassle of constant shaving, painful waxing, and frustrating ingrown hairs. Our medical-grade Laser Hair Removal provides a permanent solution to unwanted hair, delivering smooth, flawless skin.',
-            <>Using the latest <strong>Candela and YAG Technology</strong>, industry-leading laser technology, we can safely and effectively target hair follicles at their root. The laser energy is absorbed by the pigment in the hair, destroying the follicle and preventing future growth without damaging the surrounding skin.</>,
+            <>Using the latest <strong>Candela and YAG</strong> Technology, industry-leading laser technology, we can safely and effectively target hair follicles at their root. The laser energy is absorbed by the pigment in the hair, destroying the follicle and preventing future growth without damaging the surrounding skin.</>,
             'Our advanced cooling systems ensure maximum comfort during the procedure. Whether you want to treat small areas like the upper lip or larger areas like the legs or back, our treatments are tailored to your specific skin type and hair color for optimal results.'
         ],
         benefits: [
