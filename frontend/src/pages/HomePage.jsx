@@ -55,7 +55,7 @@ const HomePage = () => {
             <section className="hero">
                 <div className="hero-container">
                     <div className="hero-content-wrapper">
-                        <h1 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. <br /> Laser and Aesthetics <strong>Staines</strong></h1>
+                        <h3 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. <br /> Laser and Aesthetics <strong>Staines</strong></h3>
 
                         {/* Desktop Description */}
                         <p className="hero-description desktop-only">

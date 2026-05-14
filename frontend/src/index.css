@@ -532,7 +532,7 @@ textarea.form-control {
 }
 
 .hero-content-wrapper {
-  padding: 1.5rem 1rem;
+  /* padding: 1.5rem 1rem; */
   /* Reduced from 3rem */
   display: flex;
   flex-direction: column;
