@@ -841,3 +841,105 @@ section h2 {
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.1);
   pointer-events: none;
 }
+
+/* Desktop Nav Dropdown */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background-color: var(--color-white);
+  min-width: 250px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  z-index: 1000;
+  padding: 1rem 0;
+  margin-top: 1rem;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.dropdown-content::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: transparent;
+}
+
+.nav-dropdown:hover .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-item {
+  display: block;
+  padding: 0.8rem 1.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.dropdown-item:hover {
+  background-color: var(--color-background);
+  color: var(--color-accent);
+  padding-left: 1.8rem;
+}
+
+/* Mobile Submenu */
+.mobile-submenu-container {
+  animation: fadeInSlide 0.3s forwards;
+}
+
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.mobile-submenu-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-heading);
+  transition: color 0.2s ease;
+}
+
+.mobile-submenu-header:hover {
+  color: var(--color-text);
+}
+
+.mobile-submenu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.mobile-submenu-link {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  line-height: 1.2;
+}
+
+.mobile-submenu-link:hover {
+  color: var(--color-accent);
+}
