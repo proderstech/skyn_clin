@@ -943,3 +943,27 @@ section h2 {
 .mobile-submenu-link:hover {
   color: var(--color-accent);
 }
+
+/* Brand Logos Banner */
+.brand-logos-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.brand-logo-img {
+  height: 45px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 767px) {
+  .brand-logos-container {
+    gap: 1.5rem;
+  }
+  .brand-logo-img {
+    height: 30px;
+  }
+}
