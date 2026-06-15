@@ -100,6 +100,17 @@ const HomePage = () => {
                 </div>
             </section>
 
+            {/* Brand Logos Tagline Banner */}
+            <section className="brand-logos-banner" style={{ background: 'linear-gradient(to right, #6b8cba, #95b3d7, #6b8cba)', padding: '1.5rem 0', overflow: 'hidden' }}>
+                <div className="container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '3rem', flexWrap: 'wrap' }}>
+                    <img src="/brands/brand_logo.png" alt="Featured Brand 1" style={{ height: '45px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <img src="/brands/brand_logo1.png" alt="Featured Brand 2" style={{ height: '45px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <img src="/brands/brand_logo2.png" alt="Featured Brand 3" style={{ height: '45px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <img src="/brands/brand_logo3.png" alt="Featured Brand 4" style={{ height: '45px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <img src="/brands/brand_logo4.png" alt="Featured Brand 5" style={{ height: '45px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                </div>
+            </section>
+
             {/* 2. Featured Services */}
             <section className="section-padding signature-section" style={{ backgroundColor: '#F2EAE1' }}>
                 <div className="container">
