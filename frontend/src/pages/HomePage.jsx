@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import heroImage from '../assets/hero_portrait.png';
 import beforeAfterBeforeImage from '../assets/before-after-before.jpg';
 import beforeAfterAfterImage from '../assets/before-after-after.jpg';
+import harparsBazaarImage from "../assets/images/harpar's bazaar.jpeg";
 
 const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
     const [sliderPosition, setSliderPosition] = useState(50);
@@ -111,6 +112,17 @@ const HomePage = () => {
                 </div>
             </section>
 
+            {/* Harper's Bazaar Image Banner */}
+            <section className="harpars-banner" style={{ backgroundColor: '#FFFFFF', padding: '15px 0' }}>
+                <div className="container" style={{ display: 'flex', justifyContent: 'center' }}>
+                    <img
+                        src={harparsBazaarImage}
+                        alt="Harper's Bazaar Feature"
+                        style={{ maxWidth: '90%', maxHeight: '100px', width: 'auto', height: 'auto', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}
+                    />
+                </div>
+            </section>
+
             {/* 2. Featured Services */}
             <section className="section-padding signature-section" style={{ backgroundColor: '#F2EAE1' }}>
                 <div className="container">
@@ -122,7 +134,7 @@ const HomePage = () => {
                         <ul>
                             {signatureTreatments.map((item, index) => (
                                 <li key={index} className="signature-item" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-                                    <div 
+                                    <div
                                         style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}
                                         onClick={() => toggleTreatment(index)}
                                     >
