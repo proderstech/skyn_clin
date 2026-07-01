@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom';
 const ConsultationPage = () => {
     const location = useLocation();
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState('');
     const [formData, setFormData] = useState({
         fullName: '',
         phone: '',
@@ -29,13 +31,52 @@ const ConsultationPage = () => {
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
+        if (error) setError(''); // clear error on edit
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Here you would typically send the data to your backend
-        console.log('Form Submitted:', formData);
-        setIsSubmitted(true);
+        setIsLoading(true);
+        setError('');
+
+        try {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+            // Map ConsultationPage fields → Lead model fields
+            const payload = {
+                name: formData.fullName,
+                email: formData.email,
+                phone: formData.phone,
+                treatment: formData.service || 'Not Specified',
+                message: [
+                    formData.message,
+                    formData.preferredDate ? `Preferred Date: ${formData.preferredDate}` : '',
+                    formData.preferredTime ? `Preferred Time: ${formData.preferredTime}` : ''
+                ].filter(Boolean).join(' | ')
+            };
+
+            const response = await fetch(`${apiUrl}/consultation`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || `Server error: ${response.status}`);
+            }
+
+            setIsSubmitted(true);
+        } catch (err) {
+            console.error('[ConsultationPage] Submission error:', err.message);
+            setError(err.message.includes('Failed to fetch')
+                ? 'Unable to connect to the server. Please check your connection or try again later.'
+                : `Submission failed: ${err.message}`
+            );
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -49,6 +90,13 @@ const ConsultationPage = () => {
                                 <h1 className="mb-2">Book Your Free Consultation</h1>
                                 <p style={{ color: 'var(--color-text-light)' }}>Take the first step towards your aesthetic goals. Fill out the form below and our team will contact you to confirm your appointment.</p>
                             </div>
+
+                            {/* Error banner */}
+                            {error && (
+                                <div style={{ background: '#fef2f2', border: '1px solid #fca5a5', color: '#b91c1c', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
+                                    ⚠️ {error}
+                                </div>
+                            )}
 
                             <form onSubmit={handleSubmit}>
                                 <div className="grid-2">
@@ -106,7 +154,14 @@ const ConsultationPage = () => {
                                 </div>
 
                                 <div className="text-center mt-4">
-                                    <button type="submit" className="btn btn-primary" style={{ width: '100%', maxWidth: '300px' }}>Book Free Consultation</button>
+                                    <button
+                                        type="submit"
+                                        className="btn btn-primary"
+                                        style={{ width: '100%', maxWidth: '300px' }}
+                                        disabled={isLoading}
+                                    >
+                                        {isLoading ? 'Submitting...' : 'Book Free Consultation'}
+                                    </button>
                                 </div>
                             </form>
                         </div>

@@ -10,4 +10,8 @@ const consultationController = require('../controllers/consultation.controller')
 // @desc    Submit a new consultation lead
 router.post('/', consultationController.submitConsultation);
 
+// @route   GET /api/consultation
+// @desc    Get all consultation leads (debug)
+router.get('/', consultationController.getAllLeads);
+
 module.exports = router;

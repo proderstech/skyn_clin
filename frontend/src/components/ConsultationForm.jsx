@@ -23,18 +23,25 @@ const ConsultationForm = () => {
         setStatus({ type: 'loading', message: 'Sending your request to our experts...' });
 
         try {
-            const response = await fetch('http://localhost:5000/api/consultation', {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+            const response = await fetch(`${apiUrl}/consultation`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
             });
 
-            if (!response.ok) throw new Error('Submission failed');
+            const data = await response.json();
+
+            if (!response.ok) {
+                // Show server-side error message if available
+                throw new Error(data.message || `Server error: ${response.status}`);
+            }
             
             setStatus({ type: 'success', message: 'Thank you! Your journey to radiance begins now.' });
             setFormData({ name: '', email: '', phone: '', treatment: '', message: '' });
         } catch (error) {
-            setStatus({ type: 'error', message: 'We encountered an error. Please try again or call us.' });
+            console.error('[ConsultationForm] Submission error:', error.message);
+            setStatus({ type: 'error', message: `Error: ${error.message}. Please try again or call us.` });
         }
     };
 
@@ -120,7 +127,7 @@ const ConsultationForm = () => {
                 </button>
             </form>
 
-            <style jsx>{`
+            <style>{`
                 .glass-card {
                     background: rgba(255, 255, 255, 0.7);
                     backdrop-filter: blur(20px);
