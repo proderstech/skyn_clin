@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import heroImage from '../assets/hero_portrait.png';
+import heroImage from '../assets/Home.png';
 import beforeAfterBeforeImage from '../assets/before-after-before.jpg';
 import beforeAfterAfterImage from '../assets/before-after-after.jpg';
 import harparsBazaarImage from "../assets/images/harpar's bazaar.jpeg";
@@ -102,7 +102,7 @@ const HomePage = () => {
             </section>
 
             {/* Brand Logos Tagline Banner */}
-            <section className="brand-logos-banner" style={{ background: 'linear-gradient(to right, #6b8cba, #95b3d7, #6b8cba)', padding: '1.5rem 0', overflow: 'hidden' }}>
+            <section className="brand-logos-banner" style={{ background: 'linear-gradient(to right, #6b8cba, #95b3d7, #6b8cba)', padding: '0.5rem 0', overflow: 'hidden' }}>
                 <div className="container brand-logos-container">
                     <img src="/brands/brand_logo.png" alt="Featured Brand 1" className="brand-logo-img" />
                     <img src="/brands/brand_logo1.png" alt="Featured Brand 2" className="brand-logo-img" />
@@ -231,16 +231,6 @@ const HomePage = () => {
             </section>
 
 
-            {/* 7. Final CTA / Newsletter */}
-            <section className="section-padding text-center" style={{ backgroundColor: 'var(--color-accent)', color: 'white' }}>
-                <div className="container">
-                    <h2 style={{ color: 'white' }} className="mb-4">Subscribe to the Skin Bulletin</h2>
-                    <div style={{ maxWidth: '500px', margin: '0 auto', display: 'flex', gap: '0.5rem' }}>
-                        <input type="email" placeholder="E-mail" style={{ flexGrow: 1, padding: '0.8rem', borderRadius: '4px', border: 'none' }} />
-                        <button className="btn" style={{ backgroundColor: 'white', color: 'var(--color-accent)', borderRadius: '4px', padding: '0.8rem 2rem' }}>Sign Up</button>
-                    </div>
-                </div>
-            </section>
         </div>
     );
 };

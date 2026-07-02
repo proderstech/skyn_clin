@@ -1,18 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import logoImg from '../assets/images/LOGO.png';
+import harparsBazaarImage from "../assets/images/harpar's bazaar.jpeg";
 
 const Footer = () => {
     return (
         <footer className="footer">
             <div className="container">
                 <div className="footer-grid">
-                    {/* Brand */}
+                    {/* Newsletter / Subscribe */}
                     <div className="footer-section">
-                        <img src={logoImg} alt="SkynClin Logo" className="logo mb-3" style={{ maxHeight: '110px', width: 'auto', filter: 'brightness(0) invert(1)' }} />
-                        <p className="mb-4" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem' }}>
-                            Empowering you with the knowledge, confidence, and treatments needed to achieve radiant, healthy skin.
-                        </p>
+                        <h5 className="footer-heading">Subscribe to the Skin Bulletin</h5>
+                        <div style={{ display: 'flex', gap: '0.5rem', width: '100%', maxWidth: '400px', marginBottom: '2rem' }}>
+                            <input type="email" placeholder="E-mail" style={{ flexGrow: 1, padding: '0.8rem', borderRadius: '4px', border: 'none', fontFamily: 'var(--font-body)' }} />
+                            <button className="btn" style={{ backgroundColor: 'white', color: 'var(--color-accent)', borderRadius: '4px', padding: '0.8rem 1.5rem', whiteSpace: 'nowrap' }}>Sign Up</button>
+                        </div>
+                        <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
+                            <img src={logoImg} alt="SkynClin Logo" className="logo" style={{ height: '110px', width: 'auto', filter: 'brightness(0) invert(1)' }} />
+                            <img src={harparsBazaarImage} alt="Harper's Bazaar" style={{ height: '70px', width: 'auto', borderRadius: '8px' }} />
+                        </div>
                     </div>
 
                     {/* Quick Links */}

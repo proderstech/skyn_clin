@@ -44,7 +44,7 @@ const Header = () => {
 
     return (
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-            <div className="container nav-container">
+            <div className="nav-container fluid-nav">
                 <Link to="/" className="logo" style={{ display: 'flex', alignItems: 'center' }}>
                     <img src={logoImg} alt="SkynClin Logo" style={{ maxHeight: '100px', width: 'auto' }} />
                 </Link>
@@ -53,7 +53,7 @@ const Header = () => {
                 <nav className="nav-links">
                     <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>Home</Link>
                     <div className="nav-dropdown">
-                        <span className={`nav-link ${location.pathname.includes('/treatments') ? 'active' : ''}`} style={{ cursor: 'pointer' }}>Treatments</span>
+                        <span className={`nav-link ${location.pathname.includes('/treatments') ? 'active' : ''}`} style={{ cursor: 'pointer' }}>Concerns</span>
                         <div className="dropdown-content">
                             {treatments.map((t, idx) => (
                                 <Link key={idx} to={t.path} className="dropdown-item">{t.label}</Link>
@@ -78,7 +78,7 @@ const Header = () => {
                         <>
                             <Link to="/" className="nav-link" onClick={toggleMenu}>Home</Link>
                             <span className="nav-link" onClick={() => setIsTreatmentsSubmenuOpen(true)} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                Treatments
+                                Concerns
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </span>
                             <Link to="/services" className="nav-link" onClick={toggleMenu}>Price List</Link>
