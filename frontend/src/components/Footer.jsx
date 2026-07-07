@@ -1,7 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/LOGO.png';
-import harparsBazaarImage from "../assets/images/harpar's bazaar.jpeg";
 
 const Footer = () => {
     return (
@@ -11,13 +9,9 @@ const Footer = () => {
                     {/* Newsletter / Subscribe */}
                     <div className="footer-section">
                         <h5 className="footer-heading">Subscribe to the Skin Bulletin</h5>
-                        <div style={{ display: 'flex', gap: '0.5rem', width: '100%', maxWidth: '400px', marginBottom: '2rem' }}>
+                        <div className="footer-subscribe-form" style={{ display: 'flex', gap: '0.5rem', width: '100%', maxWidth: '400px', marginBottom: '2rem' }}>
                             <input type="email" placeholder="E-mail" style={{ flexGrow: 1, padding: '0.8rem', borderRadius: '4px', border: 'none', fontFamily: 'var(--font-body)' }} />
                             <button className="btn" style={{ backgroundColor: 'white', color: 'var(--color-accent)', borderRadius: '4px', padding: '0.8rem 1.5rem', whiteSpace: 'nowrap' }}>Sign Up</button>
-                        </div>
-                        <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-                            <img src={logoImg} alt="SkynClin Logo" className="logo" style={{ height: '110px', width: 'auto', filter: 'brightness(0) invert(1)' }} />
-                            <img src={harparsBazaarImage} alt="Harper's Bazaar" style={{ height: '70px', width: 'auto', borderRadius: '8px' }} />
                         </div>
                     </div>
 
@@ -45,10 +39,10 @@ const Footer = () => {
                     {/* Contact */}
                     <div className="footer-section">
                         <h5 className="footer-heading">Contact Us</h5>
-                        <ul className="footer-links" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.95rem' }}>
-                            <li className="mb-2">Mountsfield Close, Stanwell,<br />Staines, GB, TW19 6AP</li>
-                            <li className="mb-2">supreena@skynclin.info</li>
-                            <li className="mb-2">07700 156621</li>
+                        <ul className="footer-contact-links">
+                            <li>Mountsfield Close, Stanwell,<br />Staines, GB, TW19 6AP</li>
+                            <li><a href="mailto:supreena@skynclin.info">supreena@skynclin.info</a></li>
+                            <li><a href="tel:07700156621">07700 156621</a></li>
                         </ul>
                     </div>
                 </div>

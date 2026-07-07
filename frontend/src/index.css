@@ -454,6 +454,92 @@ textarea.form-control {
   text-align: left;
 }
 
+@media (max-width: 991px) {
+  .footer {
+    padding: 2.2rem 0 1.2rem;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1.5rem;
+    margin-bottom: 1.8rem;
+  }
+  
+  .footer-section:nth-child(1) {
+    grid-column: span 2;
+  }
+  
+  .footer-section:nth-child(4) {
+    grid-column: span 2;
+  }
+  
+  .footer-heading {
+    margin-bottom: 0.6rem;
+    font-size: 1.1rem;
+  }
+  
+  .footer-links li {
+    margin-bottom: 0.4rem;
+  }
+  
+  .footer-subscribe-form {
+    margin-bottom: 1rem !important;
+  }
+  
+  .footer-logos {
+    gap: 1.5rem !important;
+  }
+  
+  .footer-logos img.logo {
+    height: 80px !important;
+  }
+  
+  .footer-logos img:not(.logo) {
+    height: 50px !important;
+  }
+
+  .footer-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+  
+  .footer-contact-links li {
+    margin-bottom: 0 !important;
+  }
+  
+  .footer-contact-links li:first-child {
+    flex-basis: 100%;
+  }
+
+  .footer-bottom {
+    padding-top: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 1.8rem 0 0.8rem;
+  }
+  
+  .footer-grid {
+    gap: 1rem 1rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .footer-logos img.logo {
+    height: 70px !important;
+  }
+  
+  .footer-logos img:not(.logo) {
+    height: 44px !important;
+  }
+
+  .footer-contact-links {
+    gap: 0.5rem 1rem;
+  }
+}
+
 @media (min-width: 992px) {
   .footer-grid {
     grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -481,6 +567,33 @@ textarea.form-control {
 
 .footer-links a:hover {
   color: white;
+}
+
+.footer-contact-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+}
+
+.footer-contact-links li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-contact-links li:last-child {
+  margin-bottom: 0;
+}
+
+.footer-contact-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-contact-links a:hover {
+  color: white;
+  text-decoration: underline;
 }
 
 .footer-bottom {
