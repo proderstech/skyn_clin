@@ -3,18 +3,19 @@ import { Link, useLocation } from 'react-router-dom';
 import logoImg from '../assets/images/LOGO.png';
 
 const treatments = [
-    { path: '/treatments/laser-hair-removal', label: 'Laser Hair Removal' },
+    { path: '/treatments/hair-removal', label: 'Hair Removal' },
     { path: '/treatments/electrolysis', label: 'Electrolysis' },
     { path: '/treatments/skin-tag-dpn-removal', label: 'Skin Tag and DPN Removal' },
-    { path: '/treatments/pigmentation-and-scar', label: 'Pigmentation and Scar' },
+    { path: '/treatments/pigmentation-and-scarring', label: 'Pigmentation and Scarring' },
     { path: '/treatments/skin-tightening', label: 'Skin Tightening' },
-    { path: '/treatments/back-rejuvenation', label: 'Back Rejuvenation' }
+    { path: '/treatments/back-rejuvenation', label: 'Back Rejuvenation' },
+    { path: '/treatments/signature-mixology-facial', label: 'Signature Mixology Facial' }
 ];
 
 const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isTreatmentsSubmenuOpen, setIsTreatmentsSubmenuOpen] = useState(false);
+    const [activeSubmenu, setActiveSubmenu] = useState(null); // 'concerns', 'treatments', or null
     const location = useLocation();
 
     useEffect(() => {
@@ -32,13 +33,13 @@ const Header = () => {
 
     useEffect(() => {
         setIsMenuOpen(false);
-        setIsTreatmentsSubmenuOpen(false);
+        setActiveSubmenu(null);
     }, [location]);
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
         if (isMenuOpen) {
-            setIsTreatmentsSubmenuOpen(false);
+            setActiveSubmenu(null);
         }
     };
 
@@ -60,7 +61,16 @@ const Header = () => {
                             ))}
                         </div>
                     </div>
-                    <Link to="/services" className={`nav-link ${location.pathname === '/services' ? 'active' : ''}`}>Price List</Link>
+                    <div className="nav-dropdown">
+                        <span className={`nav-link ${location.pathname.includes('/treatments') ? 'active' : ''}`} style={{ cursor: 'pointer' }}>
+                            Treatments ▼
+                        </span>
+                        <div className="dropdown-content">
+                            {treatments.map((t, idx) => (
+                                <Link key={idx} to={t.path} className="dropdown-item">{t.label}</Link>
+                            ))}
+                        </div>
+                    </div>
                     <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About Us</Link>
                     <Link to="/consultation" className={`nav-link ${location.pathname === '/consultation' ? 'active' : ''}`}>Consultation</Link>
                 </nav>
@@ -74,20 +84,23 @@ const Header = () => {
                 <div className={`overlay ${isMenuOpen ? 'show' : ''}`} onClick={toggleMenu}></div>
                 <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
                     <button className="close-menu" onClick={toggleMenu}>&times;</button>
-                    {!isTreatmentsSubmenuOpen ? (
+                    {!activeSubmenu ? (
                         <>
                             <Link to="/" className="nav-link" onClick={toggleMenu}>Home</Link>
-                            <span className="nav-link" onClick={() => setIsTreatmentsSubmenuOpen(true)} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span className="nav-link" onClick={() => setActiveSubmenu('concerns')} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 Concerns
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </span>
-                            <Link to="/services" className="nav-link" onClick={toggleMenu}>Price List</Link>
+                            <span className="nav-link" onClick={() => setActiveSubmenu('treatments')} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                Treatments
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </span>
                             <Link to="/about" className="nav-link" onClick={toggleMenu}>About Us</Link>
                             <Link to="/consultation" className="nav-link" onClick={toggleMenu}>Consultation</Link>
                         </>
                     ) : (
                         <div className="mobile-submenu-container" style={{ padding: '0 1rem' }}>
-                            <div className="mobile-submenu-header" onClick={() => setIsTreatmentsSubmenuOpen(false)}>
+                            <div className="mobile-submenu-header" onClick={() => setActiveSubmenu(null)}>
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                                 Back
                             </div>

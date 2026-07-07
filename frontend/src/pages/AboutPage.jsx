@@ -7,12 +7,17 @@ const AboutPage = () => {
             <section className="text-center bg-light" style={{ padding: '4rem 0' }}>
                 <div className="container">
                     <h1 className="mb-3">About SKYN.CLIN</h1>
-                    <h2 className="mb-4" style={{ fontSize: '1.5rem', fontWeight: '500' }}>Welcome to SKYN.CLIN</h2>
                     <p style={{ maxWidth: '800px', margin: '0 auto 1.5rem', color: 'var(--color-text-light)', fontSize: '1.1rem' }}>
-                        At SKYN.CLIN, we believe in empowering you with the knowledge, confidence, and treatments needed to achieve radiant, healthy skin.
+                        At SKYN.CLIN, skincare is more than a treatment—it’s a personalised experience designed to restore confidence and reveal your healthiest skin.
+                    </p>
+                    <p style={{ maxWidth: '800px', margin: '0 auto 1.5rem', color: 'var(--color-text-light)', fontSize: '1.1rem' }}>
+                        With over 13 years of experience in the beauty and aesthetics industry, I have built my clinic on expertise, trust, and genuine client care. Unlike fast-paced salon environments, every appointment is unhurried and tailored entirely to your individual skin concerns and goals. I believe exceptional results come from understanding your skin, not rushing the process.
+                    </p>
+                    <p style={{ maxWidth: '800px', margin: '0 auto 1.5rem', color: 'var(--color-text-light)', fontSize: '1.1rem' }}>
+                        My approach is hands-on, combining advanced skincare knowledge with a meticulous eye for detail to create bespoke treatment plans that deliver visible, long-lasting results. Whether you're looking to improve skin health, address specific concerns, or simply enjoy a moment of luxury and self-care, you'll receive one-to-one attention in a calm, private clinic environment.
                     </p>
                     <p style={{ maxWidth: '800px', margin: '0 auto', color: 'var(--color-text-light)', fontSize: '1.1rem' }}>
-                        Our clinic is dedicated to providing advanced aesthetic and skincare treatments tailored to each individual’s unique skin concerns and beauty goals. By combining expert knowledge, personalised care, and modern technology, we help our clients achieve visible, confidence-boosting results in a safe and professional environment.
+                        At SKYN.CLIN, every treatment is performed with precision, passion, and a commitment to helping you feel confident in your own skin.
                     </p>
                 </div>
             </section>

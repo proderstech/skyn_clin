@@ -18,10 +18,22 @@ const ConsultationPage = () => {
 
     useEffect(() => {
         if (location.state && location.state.serviceCategory) {
-            const cat = location.state.serviceCategory;
+            const cat = location.state.serviceCategory.toUpperCase();
             let selectedService = '';
-            if (cat.includes('Laser Hair Removal')) {
-                selectedService = 'Laser Hair Removal';
+            if (cat.includes('HAIR REMOVAL')) {
+                selectedService = 'HAIR REMOVAL';
+            } else if (cat.includes('ELECTROLYSIS')) {
+                selectedService = 'ELECTROLYSIS';
+            } else if (cat.includes('SKIN TAG')) {
+                selectedService = 'SKIN TAG AND DPN REMOVAL';
+            } else if (cat.includes('PIGMENTATION')) {
+                selectedService = 'PIGMENTATION AND SCARRING';
+            } else if (cat.includes('TIGHTENING')) {
+                selectedService = 'SKIN TIGHTENING';
+            } else if (cat.includes('BACK REJUVENATION')) {
+                selectedService = 'BACK REJUVENATION';
+            } else if (cat.includes('MIXOLOGY') || cat.includes('FACIAL')) {
+                selectedService = 'SIGNATURE MIXOLOGY FACIAL';
             } else {
                 selectedService = cat;
             }
@@ -119,12 +131,13 @@ const ConsultationPage = () => {
                                         <label className="form-label" htmlFor="service">Service Interested In</label>
                                         <select id="service" name="service" className="form-control" value={formData.service} onChange={handleChange}>
                                             <option value="">Select a service...</option>
-                                            <option value="LASER HAIR REMOVAL">Laser Hair Removal</option>
+                                            <option value="HAIR REMOVAL">Hair Removal</option>
                                             <option value="ELECTROLYSIS">Electrolysis</option>
                                             <option value="SKIN TAG AND DPN REMOVAL">Skin Tag and DPN Removal</option>
-                                            <option value="PIGMENTATION AND SCAR">Pigmentation and Scar</option>
+                                            <option value="PIGMENTATION AND SCARRING">Pigmentation and Scarring</option>
                                             <option value="SKIN TIGHTENING">Skin Tightening</option>
                                             <option value="BACK REJUVENATION">Back Rejuvenation</option>
+                                            <option value="SIGNATURE MIXOLOGY FACIAL">Signature Mixology Facial</option>
                                             <option value="Consultation">Consultation</option>
                                             <option value="Other">Other</option>
                                             <option value="Not Sure Yet">Not Sure Yet</option>

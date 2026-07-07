@@ -293,7 +293,7 @@ img {
   }
 
   .nav-link {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.5px;
@@ -509,6 +509,7 @@ textarea.form-control {
   box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
   z-index: 999;
   transition: var(--transition-fast);
+  animation: pulse 2s infinite;
 }
 
 .whatsapp-float:hover {

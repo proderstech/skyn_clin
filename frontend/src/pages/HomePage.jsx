@@ -43,12 +43,13 @@ const HomePage = () => {
     };
 
     const signatureTreatments = [
-        { id: 'laser-hair-removal', title: 'LASER HAIR REMOVAL', desc: 'Advanced laser technology for safe, effective, and long-lasting hair reduction on all skin types.' },
+        { id: 'hair-removal', title: 'HAIR REMOVAL', desc: 'Advanced laser technology for safe, effective, and long-lasting hair reduction on all skin types.' },
         { id: 'electrolysis', title: 'ELECTROLYSIS', desc: 'The only FDA-approved method for permanent hair removal, suitable for all hair colors and types.' },
         { id: 'skin-tag-dpn-removal', title: 'SKIN TAG AND DPN REMOVAL', desc: 'Safe and precise removal of skin tags, DPN, and minor skin blemishes for a smooth complexion.' },
-        { id: 'pigmentation-and-scar', title: 'PIGMENTATION AND SCAR', desc: 'Targeted treatments to fade dark spots, even out skin tone, and reduce the appearance of scarring.' },
+        { id: 'pigmentation-and-scarring', title: 'PIGMENTATION AND SCARRING', desc: 'Targeted treatments to fade dark spots, even out skin tone, and reduce the appearance of scarring.' },
         { id: 'skin-tightening', title: 'SKIN TIGHTENING', desc: 'Non-invasive treatments to stimulate collagen, firm sagging skin, and restore youthful contours.' },
-        { id: 'back-rejuvenation', title: 'BACK REJUVENATION', desc: 'Comprehensive care for the back, addressing blemishes, congestion, and uneven texture for clear, glowing skin.' }
+        { id: 'back-rejuvenation', title: 'BACK REJUVENATION', desc: 'Comprehensive care for the back, addressing blemishes, congestion, and uneven texture for clear, glowing skin.' },
+        { id: 'signature-mixology-facial', title: 'DULL SKIN', desc: 'Discover the art of beautifully balanced skin with our Signature Mixology Facial – a luxurious treatment designed to restore radiance, refine texture and leave you feeling completely rejuvenated.' }
     ];
 
     const faqs = [
@@ -101,17 +102,6 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* Brand Logos Tagline Banner */}
-            <section className="brand-logos-banner" style={{ background: 'linear-gradient(to right, #6b8cba, #95b3d7, #6b8cba)', padding: '0.5rem 0', overflow: 'hidden' }}>
-                <div className="container brand-logos-container">
-                    <img src="/brands/brand_logo.png" alt="Featured Brand 1" className="brand-logo-img" />
-                    <img src="/brands/brand_logo1.png" alt="Featured Brand 2" className="brand-logo-img" />
-                    <img src="/brands/brand_logo2.png" alt="Featured Brand 3" className="brand-logo-img" />
-                    <img src="/brands/brand_logo3.png" alt="Featured Brand 4" className="brand-logo-img" />
-                    <img src="/brands/brand_logo4.png" alt="Featured Brand 5" className="brand-logo-img" />
-                </div>
-            </section>
-
             {/* Harper's Bazaar Image Banner */}
             <section className="harpars-banner" style={{ backgroundColor: '#FFFFFF', padding: '15px 0' }}>
                 <div className="container" style={{ display: 'flex', justifyContent: 'center' }}>
@@ -120,6 +110,18 @@ const HomePage = () => {
                         alt="Harper's Bazaar Feature"
                         style={{ maxWidth: '90%', maxHeight: '100px', width: 'auto', height: 'auto', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}
                     />
+                </div>
+            </section>
+
+            {/* Brand Logos Tagline Banner */}
+            <section className="brand-logos-banner" style={{ background: 'linear-gradient(to right, #6b8cba, #95b3d7, #6b8cba)', padding: '0.5rem 0', overflow: 'hidden' }}>
+                <div className="container brand-logos-container">
+                    <img src="/brands/brand_logo.png" alt="Featured Brand 1" className="brand-logo-img" />
+                    <img src="/brands/brand_logo1.png" alt="Featured Brand 2" className="brand-logo-img" />
+                    <img src="/brands/brand_logo2.png" alt="Featured Brand 3" className="brand-logo-img" />
+                    <img src="/brands/brand_logo3.png" alt="Featured Brand 4" className="brand-logo-img" />
+                    <img src="/brands/brand_logo4.png" alt="Featured Brand 5" className="brand-logo-img" />
+                    <img src="/brands/medik8_logo.png" alt="Medik8" className="brand-logo-img" />
                 </div>
             </section>
 
@@ -193,7 +195,7 @@ const HomePage = () => {
                             <h2 className="mb-3">Why Choose SKYN.CLIN?</h2>
                             <p className="mb-4" style={{ color: 'var(--color-text-light)' }}>
                                 We combine medical expertise with an artistic eye to deliver stunning, natural-looking results.
-                                Our boutique clinic in London offers a sanctuary of luxury and privacy.
+                                SKYN.CLIN, a home clinic in Surrey, Staines, offers a sanctuary of luxury and privacy.
                             </p>
                             <ul style={{ listStyle: 'none' }}>
                                 {[

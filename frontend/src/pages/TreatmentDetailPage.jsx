@@ -15,8 +15,8 @@ import backRejuvenationHero from '../assets/back-rejuvenation-hero.jpg';
 import backRejuvenationContent from '../assets/back-rejuvenation-content.jpg';
 
 const treatmentsData = {
-    'laser-hair-removal': {
-        title: 'Laser Hair Removal',
+    'hair-removal': {
+        title: 'Hair Removal',
         category: 'Hair Removal',
         heroImage: laserHairHero,
         contentImage: laserHairContent,
@@ -32,7 +32,7 @@ const treatmentsData = {
             'Safe and effective for a wide range of skin types',
             'Saves time and money compared to lifetime waxing and shaving'
         ],
-        consultationService: 'LASER HAIR REMOVAL'
+        consultationService: 'HAIR REMOVAL'
     },
     'electrolysis': {
         title: 'Electrolysis',
@@ -72,8 +72,8 @@ const treatmentsData = {
         ],
         consultationService: 'SKIN TAG AND DPN REMOVAL'
     },
-    'pigmentation-and-scar': {
-        title: 'Pigmentation and Scar',
+    'pigmentation-and-scarring': {
+        title: 'Pigmentation and Scarring',
         category: 'Skin Tone Correction',
         heroImage: pigmentationHero,
         contentImage: pigmentationContent,
@@ -89,7 +89,7 @@ const treatmentsData = {
             'Promotes a more even, uniform, and radiant skin tone',
             'Stimulates cellular turnover for overall skin rejuvenation'
         ],
-        consultationService: 'PIGMENTATION AND SCAR'
+        consultationService: 'PIGMENTATION AND SCARRING'
     },
     'skin-tightening': {
         title: 'Skin Tightening',
@@ -118,7 +118,7 @@ const treatmentsData = {
         intro: 'Comprehensive care for the back, addressing blemishes, congestion, and uneven texture for clear, glowing skin.',
         description: [
             'The back is an often-neglected area that can suffer from congestion, breakouts ("bacne"), dry skin, and uneven texture. Our Back Rejuvenation treatment, often referred to as a "bacial," provides the intensive care this hard-to-reach area needs.',
-            'This comprehensive treatment includes deep double cleansing, exfoliation (such as microdermabrasion or a specialized peel) to remove dead skin cells, and gentle extractions to clear clogged pores. We follow this with a purifying mask and targeted serums to soothe inflammation and hydrate the skin.',
+            'This comprehensive treatment includes double cleansing, exfoliation (such as microdermabrasion or a specialized peel) to remove dead skin cells, and gentle extractions to clear clogged pores. We follow this with a purifying mask and targeted serums to soothe inflammation and hydrate the skin.',
             'Whether you are preparing for a special event, dealing with active breakouts, or simply want to improve the overall health and appearance of the skin on your back, this treatment leaves you feeling refreshed, confident, and glowing.'
         ],
         benefits: [
@@ -128,6 +128,32 @@ const treatmentsData = {
             'Hydrates and nourishes the skin for a healthy glow'
         ],
         consultationService: 'BACK REJUVENATION'
+    },
+    'signature-mixology-facial': {
+        title: 'Signature Mixology Facial',
+        category: 'Skin Treatments',
+        heroImage: skinTighteningHero,
+        contentImage: skinTighteningContent,
+        intro: 'Discover the art of beautifully balanced skin with our Signature Mixology Facial – a luxurious treatment designed to restore radiance, refine texture and leave you feeling completely rejuvenated.',
+        description: [
+            'Your experience begins with professional microdermabrasion, gently exfoliating the skin to remove dead skin cells, smooth uneven texture and reveal a brighter, healthier-looking complexion.',
+            'This is followed by a thorough deep cleanse to lift away impurities and leave the skin feeling fresh, purified and perfectly prepared.',
+            'To complete your treatment, indulge in a deeply relaxing neck, head and shoulder massage. Designed to ease tension, improve circulation and encourage total relaxation, this luxurious touch transforms your facial into a truly restorative experience.',
+            'Every Signature Mixology Facial is tailored to your skin\'s individual needs, offering the perfect balance of results and relaxation.',
+            'Whether you\'re maintaining healthy skin or preparing for a special occasion, this signature treatment delivers a polished, radiant complexion with the personalised care that defines SKYN.CLIN.'
+        ],
+        benefits: [
+            'Gently exfoliates to reveal smoother, softer skin',
+            'Brightens dull, tired-looking complexions',
+            'Improves the appearance of uneven skin texture',
+            'Helps minimise the appearance of superficial pigmentation and fine lines',
+            'Deeply cleanses and purifies the skin',
+            'Encourages healthy skin renewal',
+            'Promotes a radiant, natural glow',
+            'Relieves tension and stress through a soothing massage',
+            'Leaves the skin feeling refreshed, revitalised and beautifully luminous'
+        ],
+        consultationService: 'SIGNATURE MIXOLOGY FACIAL'
     }
 };
 
