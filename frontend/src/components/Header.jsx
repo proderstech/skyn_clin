@@ -54,23 +54,14 @@ const Header = () => {
                 <nav className="nav-links">
                     <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>Home</Link>
                     <div className="nav-dropdown">
-                        <span className={`nav-link ${location.pathname.includes('/treatments') ? 'active' : ''}`} style={{ cursor: 'pointer' }}>Concerns</span>
+                        <span className={`nav-link ${location.pathname.includes('/treatments') ? 'active' : ''}`} style={{ cursor: 'pointer' }}>Concerns ▼</span>
                         <div className="dropdown-content">
                             {treatments.map((t, idx) => (
                                 <Link key={idx} to={t.path} className="dropdown-item">{t.label}</Link>
                             ))}
                         </div>
                     </div>
-                    <div className="nav-dropdown">
-                        <span className={`nav-link ${location.pathname.includes('/treatments') ? 'active' : ''}`} style={{ cursor: 'pointer' }}>
-                            Treatments ▼
-                        </span>
-                        <div className="dropdown-content">
-                            {treatments.map((t, idx) => (
-                                <Link key={idx} to={t.path} className="dropdown-item">{t.label}</Link>
-                            ))}
-                        </div>
-                    </div>
+                    <Link to="/services" className={`nav-link ${location.pathname === '/services' ? 'active' : ''}`}>Price List</Link>
                     <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About Us</Link>
                     <Link to="/consultation" className={`nav-link ${location.pathname === '/consultation' ? 'active' : ''}`}>Consultation</Link>
                 </nav>
@@ -91,10 +82,7 @@ const Header = () => {
                                 Concerns
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </span>
-                            <span className="nav-link" onClick={() => setActiveSubmenu('treatments')} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                Treatments
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </span>
+                            <Link to="/services" className="nav-link" onClick={toggleMenu}>Price List</Link>
                             <Link to="/about" className="nav-link" onClick={toggleMenu}>About Us</Link>
                             <Link to="/consultation" className="nav-link" onClick={toggleMenu}>Consultation</Link>
                         </>
