@@ -146,7 +146,7 @@ const ServicesPage = () => {
                 <div className="container" style={{ maxWidth: '800px' }}>
                     {serviceCategories.map((category, idx) => (
                         <div key={idx} className="mb-5">
-                            <h2 style={{ borderBottom: '1px solid var(--color-border, #e0e0e0)', paddingBottom: '10px', marginBottom: '20px', fontSize: '1.8rem', color: 'var(--color-primary, #1a1a1a)' }}>
+                            <h2 style={{ borderBottom: '1px solid var(--color-border, #e0e0e0)', paddingBottom: '10px', marginBottom: '20px', fontSize: '1.8rem', color: '#111111', fontWeight: '600' }}>
                                 {category.category}
                             </h2>
                             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
