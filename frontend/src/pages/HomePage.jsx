@@ -169,6 +169,82 @@ const HomePage = () => {
                 </div>
             </section>
 
+            {/* Our Standard – Promise Section */}
+            <section style={{ backgroundColor: '#F5F0EA', padding: '5rem 2rem' }}>
+                <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+                    {/* Top row: heading left, quote right */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '3rem' }}>
+                        <div style={{ flex: '1 1 380px' }}>
+                            <p style={{ fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a7e72', marginBottom: '1rem', fontFamily: 'var(--font-body)' }}>Our Standard</p>
+                            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '400', lineHeight: '1.2', color: '#1a1a1a', margin: 0 }}>
+                                The promise we made<br />on day one, kept.
+                            </h2>
+                        </div>
+                        <div style={{ flex: '1 1 340px', paddingTop: '0.5rem' }}>
+                            <blockquote style={{ margin: 0, fontFamily: 'var(--font-heading)', fontStyle: 'italic', fontSize: '1.05rem', color: '#4a4440', lineHeight: '1.7', borderLeft: 'none' }}>
+                                "The most excellent, most comfortable, and safest treatments that non-invasive technology allows, at a fair and reasonable price."
+                            </blockquote>
+                            <p style={{ marginTop: '0.8rem', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8a7e72', fontFamily: 'var(--font-body)' }}>
+                                SKYN.CLIN Founder
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Dotted divider */}
+                    <div style={{ borderTop: '1px dashed #b0a89e', marginBottom: '3.5rem' }} />
+
+                    {/* Three pillars */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2.5rem' }}>
+                        {[
+                            {
+                                number: '01',
+                                title: 'Qualified clinicians',
+                                desc: 'Every treatment is delivered by clinicians who undergo rigorous training and keep current with new techniques. No exceptions, no shortcuts.',
+                                highlight: false
+                            },
+                            {
+                                number: '02',
+                                title: 'Clinical-grade technology',
+                                desc: 'We invest in laser, light and injectable systems that have the safety and efficacy data behind them. The kit you would find in a hospital, not a high-street salon.',
+                                highlight: true
+                            },
+                            {
+                                number: '03',
+                                title: 'Fair, transparent pricing',
+                                desc: 'Every treatment page lists a starting price. Your personalised plan is agreed in the free consultation. No upsells, no surprises at the till.',
+                                highlight: false
+                            }
+                        ].map((pillar) => (
+                            <div key={pillar.number} style={{ flex: '1 1 280px' }}>
+                                <p style={{
+                                    fontFamily: 'var(--font-heading)',
+                                    fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
+                                    fontWeight: '300',
+                                    color: pillar.highlight ? '#7eaed4' : '#c5bdb5',
+                                    margin: '0 0 0.4rem 0',
+                                    lineHeight: 1
+                                }}>
+                                    {pillar.number}
+                                </p>
+                                <h3 style={{
+                                    fontFamily: 'var(--font-heading)',
+                                    fontStyle: 'italic',
+                                    fontWeight: '400',
+                                    fontSize: '1.2rem',
+                                    color: pillar.highlight ? '#5a96be' : '#1a1a1a',
+                                    margin: '0 0 0.75rem 0'
+                                }}>
+                                    {pillar.title}
+                                </h3>
+                                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.88rem', color: '#6b635c', lineHeight: '1.7', margin: 0 }}>
+                                    {pillar.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* 3. Results Gallery */}
             <section className="section-padding" style={{ backgroundColor: '#FFFFFF' }}>
                 <div className="container">
