@@ -2,8 +2,16 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import heroImage from '../assets/Home.png';
-import beforeAfterBeforeImage from '../assets/before-after-before.jpg';
-import beforeAfterAfterImage from '../assets/before-after-after.jpg';
+import before1 from '../assets/before after photos/Before(1).jpg';
+import before2 from '../assets/before after photos/Before(2).jpg';
+import before3 from '../assets/before after photos/before(3).jpg';
+import before4 from '../assets/before after photos/Before(4).jpg';
+import before5 from '../assets/before after photos/Before(5).jpg';
+import after1 from '../assets/before after photos/After(1).jpg';
+import after2 from '../assets/before after photos/After(2).jpg';
+import after3 from '../assets/before after photos/after(3).jpg';
+import after4 from '../assets/before after photos/After(4).jpg';
+import after5 from '../assets/before after photos/After(5).jpg';
 import harparsBazaarImage from "../assets/images/harpar's bazaar.jpeg";
 
 const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
@@ -252,11 +260,17 @@ const HomePage = () => {
                         <h2>Real Time Before & After</h2>
                     </div>
                     <div style={{ display: 'flex', overflowX: 'auto', gap: '2rem', paddingBottom: '1rem', scrollSnapType: 'x mandatory', scrollbarWidth: 'thin' }}>
-                        {[1, 2, 3, 4, 5].map((item) => (
-                            <div key={item} className="premium-card" style={{ flex: '0 0 320px', scrollSnapAlign: 'start', position: 'relative', height: '350px', backgroundColor: '#eaeaea', padding: 0 }}>
+                        {[
+                            { before: before1, after: after1 },
+                            { before: before2, after: after2 },
+                            { before: before3, after: after3 },
+                            { before: before4, after: after4 },
+                            { before: before5, after: after5 },
+                        ].map((pair, index) => (
+                            <div key={index} className="premium-card" style={{ flex: '0 0 320px', scrollSnapAlign: 'start', position: 'relative', height: '350px', backgroundColor: '#eaeaea', padding: 0 }}>
                                 <BeforeAfterSlider
-                                    beforeImage={beforeAfterBeforeImage}
-                                    afterImage={beforeAfterAfterImage}
+                                    beforeImage={pair.before}
+                                    afterImage={pair.after}
                                 />
                             </div>
                         ))}
