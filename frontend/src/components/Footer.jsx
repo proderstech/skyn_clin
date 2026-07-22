@@ -42,7 +42,7 @@ const Footer = () => {
                         <ul className="footer-contact-links">
                             <li>Mountsfield Close, Stanwell,<br />Staines, GB, TW19 6AP</li>
                             <li><a href="mailto:supreena@skynclin.info">supreena@skynclin.info</a></li>
-                            <li><a href="tel:07700156621">07700 156621</a></li>
+                            <li><a href="tel:07943650554">07943 650554</a></li>
                         </ul>
                     </div>
                 </div>

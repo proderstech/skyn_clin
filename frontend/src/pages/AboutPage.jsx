@@ -1,4 +1,5 @@
 import React from 'react';
+import aboutImage from '../assets/images/about-us-page.jpeg';
 
 const AboutPage = () => {
     return (
@@ -36,7 +37,7 @@ const AboutPage = () => {
                             </div>
                         </div>
                         <div className="about-image-wrapper">
-                            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800" alt="Clinic Interior" style={{ width: '100%', height: '500px', objectFit: 'cover' }} />
+                            <img src={aboutImage} alt="Clinic Interior" style={{ width: '100%', height: '500px', objectFit: 'contain', backgroundColor: '#f9f5f0' }} />
                         </div>
                     </div>
                 </div>
@@ -119,7 +120,7 @@ const AboutPage = () => {
                                 <div>
                                     <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>📞</div>
                                     <h3 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem 0' }}>Phone</h3>
-                                    <p style={{ color: 'var(--color-text-light)', margin: 0 }}>07700 156621</p>
+                                    <p style={{ color: 'var(--color-text-light)', margin: 0 }}>07943650554</p>
                                 </div>
                                 <div>
                                     <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✉️</div>
@@ -129,7 +130,7 @@ const AboutPage = () => {
                             </div>
                         </div>
                     </div>
-                    
+
                     <div className="mt-5 pt-4" style={{ borderTop: '1px solid var(--color-border)', paddingTop: '2rem' }}>
                         <h2 className="mb-3">Our Promise</h2>
                         <p style={{ maxWidth: '700px', margin: '0 auto', color: 'var(--color-text-light)', fontSize: '1.1rem' }}>

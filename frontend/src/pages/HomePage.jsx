@@ -193,7 +193,7 @@ const HomePage = () => {
                                 "The most excellent, most comfortable, and safest treatments that non-invasive technology allows, at a fair and reasonable price."
                             </blockquote>
                             <p style={{ marginTop: '0.8rem', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8a7e72', fontFamily: 'var(--font-body)' }}>
-                                SKYN.CLIN Founder
+                                SUPREENA SKYN.CLIN Founder
                             </p>
                         </div>
                     </div>
