@@ -316,7 +316,7 @@ const HomePage = () => {
                         <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: '400', margin: 0 }}>What Our Happy Clients Say</h2>
                         <div style={{ color: '#FFD700', fontSize: '1.1rem', marginTop: '0.5rem', letterSpacing: '2px' }}>★★★★★</div>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                    <div className="reviews-scroll-container">
                         {[
                             {
                                 name: 'Khushi',
@@ -340,7 +340,7 @@ const HomePage = () => {
                                 text: 'I am always having an amazing experience at skin.clin everytime I visit. I have been seeing Spreena from last 2 years and she is very professional and explains each step of the treatment. I had hydra facial and derma abrasions facial and results are extremely positive. The whole experience is relaxing from start to finish. I would highly recommend Skyn clin and I will definitely be a forever customer. Thank you very much'
                             }
                         ].map((review, i) => (
-                            <div key={i} style={{
+                            <div key={i} className="review-card" style={{
                                 backgroundColor: '#FFFFFF',
                                 borderRadius: '16px',
                                 padding: '1.75rem',

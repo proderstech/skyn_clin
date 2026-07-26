@@ -1109,3 +1109,45 @@ section h2 {
     height: 30px;
   }
 }
+
+/* Reviews Section */
+.reviews-scroll-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .reviews-scroll-container {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    /* Hide scrollbar on webkit but keep it functional */
+    scrollbar-width: thin;
+    scrollbar-color: #B76E79 #F2EAE1;
+  }
+
+  .reviews-scroll-container::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .reviews-scroll-container::-webkit-scrollbar-track {
+    background: #F2EAE1;
+    border-radius: 10px;
+  }
+
+  .reviews-scroll-container::-webkit-scrollbar-thumb {
+    background: #B76E79;
+    border-radius: 10px;
+  }
+
+  .review-card {
+    flex: 0 0 85vw !important;
+    scroll-snap-align: center;
+    max-width: 85vw;
+  }
+}
