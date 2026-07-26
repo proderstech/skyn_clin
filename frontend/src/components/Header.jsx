@@ -47,7 +47,7 @@ const Header = () => {
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
             <div className="nav-container fluid-nav">
                 <Link to="/" className="logo" style={{ display: 'flex', alignItems: 'center' }}>
-                    <img src={logoImg} alt="SkynClin Logo" style={{ maxHeight: '100px', width: 'auto' }} />
+                    <img src={logoImg} alt="SkynClin Logo" style={{ maxHeight: '100px', width: 'auto', mixBlendMode: 'multiply' }} />
                 </Link>
 
                 {/* Desktop Nav */}

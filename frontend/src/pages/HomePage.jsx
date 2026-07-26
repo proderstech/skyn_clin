@@ -112,12 +112,12 @@ const HomePage = () => {
             </section>
 
             {/* Harper's Bazaar Image Banner */}
-            <section className="harpars-banner" style={{ backgroundColor: '#FFFFFF', padding: '15px 0' }}>
-                <div className="container" style={{ display: 'flex', justifyContent: 'center' }}>
+            <section className="harpars-banner" style={{ backgroundColor: '#F2EAE1', padding: '30px 0' }}>
+                <div className="container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                     <img
                         src={harparsBazaarImage}
                         alt="Harper's Bazaar Feature"
-                        style={{ maxWidth: '90%', maxHeight: '100px', width: 'auto', height: 'auto', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}
+                        style={{ maxWidth: '420px', width: '90%', height: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
                     />
                 </div>
             </section>
@@ -130,7 +130,7 @@ const HomePage = () => {
                     <img src="/brands/brand_logo2.png" alt="Featured Brand 3" className="brand-logo-img" />
                     <img src="/brands/brand_logo3.png" alt="Featured Brand 4" className="brand-logo-img" />
                     <img src="/brands/brand_logo4.png" alt="Featured Brand 5" className="brand-logo-img" />
-                    <img src="/brands/medik8_logo.png" alt="Medik8" className="brand-logo-img" />
+                    <img src="/brands/medik8_logo.webp" alt="Medik8" className="brand-logo-img" style={{ filter: 'invert(1)', mixBlendMode: 'screen', height: '70px' }} />
                 </div>
             </section>
 
@@ -309,16 +309,89 @@ const HomePage = () => {
             </section>
 
             {/* 5. Testimonials */}
-            <section className="section-padding" style={{ backgroundColor: '#FFFFFF' }}>
-                <div className="container text-center">
-                    <h2 className="mb-5">What our Happy clients Say</h2>
-                    <div className="glass-card" style={{ maxWidth: '800px', margin: '0 auto' }}>
-                        <div style={{ color: 'var(--color-accent)', fontSize: '3rem', lineHeight: '1', marginBottom: '1rem' }}>"</div>
-                        <h3 style={{ fontStyle: 'italic', marginBottom: '2rem', fontSize: '1.5rem', fontWeight: '400' }}>
-                            The most professional and luxurious clinic I've ever visited. The results are incredibly natural, and the team made me feel completely at ease.
-                        </h3>
-                        <p style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.85rem', fontWeight: '600' }}>— Sarah Jenkins, London</p>
-                        <div style={{ color: '#FFD700', marginTop: '1rem', fontSize: '1.2rem' }}>★★★★★</div>
+            <section className="section-padding" style={{ backgroundColor: '#F5F0EA' }}>
+                <div className="container">
+                    <div className="text-center mb-5">
+                        <p style={{ fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a7e72', marginBottom: '0.75rem', fontFamily: 'var(--font-body)' }}>Google Reviews</p>
+                        <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: '400', margin: 0 }}>What Our Happy Clients Say</h2>
+                        <div style={{ color: '#FFD700', fontSize: '1.1rem', marginTop: '0.5rem', letterSpacing: '2px' }}>★★★★★</div>
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                        {[
+                            {
+                                name: 'Khushi',
+                                info: '7 reviews',
+                                time: '2 months ago',
+                                stars: 5,
+                                text: 'I only trust Supreena with my skin. She is always honest, professional, and takes great care and attention with every treatment. She makes the whole experience so enjoyable and always ensures I feel comfortable and well looked after. I truly value her advice and expertise, and I would highly recommend her to anyone looking for exceptional care and results.'
+                            },
+                            {
+                                name: 'Ari Kaur',
+                                info: '6 reviews · 1 photo',
+                                time: '3 weeks ago',
+                                stars: 5,
+                                text: 'The results from laser hair removal that I have seen with Supreena have been amazing. As someone with PCOS my hair has always been an insecurity of mine and Supreena has made me feel not only comfortable whilst getting treatment but I also feel a lot more confident in my skin today because of her expertise.'
+                            },
+                            {
+                                name: 'Sukhdeep Kaur',
+                                info: '3 reviews',
+                                time: '4 months ago',
+                                stars: 4,
+                                text: 'I am always having an amazing experience at skin.clin everytime I visit. I have been seeing Spreena from last 2 years and she is very professional and explains each step of the treatment. I had hydra facial and derma abrasions facial and results are extremely positive. The whole experience is relaxing from start to finish. I would highly recommend Skyn clin and I will definitely be a forever customer. Thank you very much'
+                            }
+                        ].map((review, i) => (
+                            <div key={i} style={{
+                                backgroundColor: '#FFFFFF',
+                                borderRadius: '16px',
+                                padding: '1.75rem',
+                                boxShadow: '0 4px 24px rgba(0,0,0,0.06)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1rem'
+                            }}>
+                                {/* Header: avatar + name */}
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                                    <div style={{
+                                        width: '42px',
+                                        height: '42px',
+                                        borderRadius: '50%',
+                                        backgroundColor: '#B76E79',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        color: '#fff',
+                                        fontFamily: 'var(--font-body)',
+                                        fontWeight: '600',
+                                        fontSize: '1rem',
+                                        flexShrink: 0
+                                    }}>
+                                        {review.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <p style={{ fontFamily: 'var(--font-body)', fontWeight: '600', fontSize: '0.92rem', color: '#1a1a1a', margin: 0 }}>{review.name}</p>
+                                        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', color: '#8a7e72', margin: 0 }}>{review.info}</p>
+                                    </div>
+                                    {/* Google G icon */}
+                                    <svg style={{ marginLeft: 'auto', flexShrink: 0 }} width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" />
+                                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+                                    </svg>
+                                </div>
+                                {/* Stars + time */}
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                    <span style={{ color: '#FFD700', fontSize: '1rem', letterSpacing: '1px' }}>
+                                        {'★'.repeat(review.stars)}{'☆'.repeat(5 - review.stars)}
+                                    </span>
+                                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', color: '#8a7e72' }}>{review.time}</span>
+                                </div>
+                                {/* Review text */}
+                                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.875rem', color: '#4a4440', lineHeight: '1.75', margin: 0 }}>
+                                    {review.text}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
