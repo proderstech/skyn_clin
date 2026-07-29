@@ -23,8 +23,9 @@ const ConsultationForm = () => {
         setStatus({ type: 'loading', message: 'Sending your request to our experts...' });
 
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-            const response = await fetch(`${apiUrl}/consultation`, {
+            // /api is proxied to Express backend during local dev (see vite.config.js)
+            // and handled by Vercel Serverless Functions in production.
+            const response = await fetch('/api/consultation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
