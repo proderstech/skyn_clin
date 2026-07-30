@@ -52,9 +52,6 @@ const ConsultationPage = () => {
         setError('');
 
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-
-            // Map ConsultationPage fields → Lead model fields
             const payload = {
                 name: formData.fullName,
                 email: formData.email,
@@ -67,7 +64,7 @@ const ConsultationPage = () => {
                 ].filter(Boolean).join(' | ')
             };
 
-            const response = await fetch(`${apiUrl}/consultation`, {
+            const response = await fetch('/api/consultation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
