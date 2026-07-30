@@ -1,12 +1,17 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// ── Lazy Resend client — created on demand, not at module load time ───────────
+// This prevents a missing RESEND_API_KEY from crashing the entire module
+// and bringing down the serverless function on cold start.
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY);
+}
 
-// ── Configurable via environment variables ────────────────────────────────────
-const ADMIN_EMAIL   = process.env.ADMIN_EMAIL;
-const FROM_EMAIL    = process.env.FROM_EMAIL    || 'SkynClin <onboarding@resend.dev>';
-const CLINIC_PHONE  = process.env.CLINIC_PHONE  || 'Contact us via website';
-const CLINIC_ADDRESS = process.env.CLINIC_ADDRESS || 'SkynClin Aesthetics Clinic';
+// ── Read env vars as functions so they're always fresh ────────────────────────
+const ADMIN_EMAIL    = () => process.env.ADMIN_EMAIL;
+const FROM_EMAIL     = () => process.env.FROM_EMAIL    || 'SkynClin <onboarding@resend.dev>';
+const CLINIC_PHONE   = () => process.env.CLINIC_PHONE  || 'Contact us via website';
+const CLINIC_ADDRESS = () => process.env.CLINIC_ADDRESS || 'SkynClin Aesthetics Clinic';
 
 // ── Shared branded styles ─────────────────────────────────────────────────────
 const baseStyles = `
@@ -23,7 +28,7 @@ const baseStyles = `
 //  Admin Notification Email
 // ─────────────────────────────────────────────────────────────────────────────
 export async function sendAdminNotification(lead) {
-  if (!process.env.RESEND_API_KEY || !ADMIN_EMAIL) {
+  if (!process.env.RESEND_API_KEY || !ADMIN_EMAIL()) {
     console.warn('[email] Skipping admin notification — RESEND_API_KEY or ADMIN_EMAIL not set.');
     return;
   }
@@ -79,9 +84,9 @@ export async function sendAdminNotification(lead) {
     </div>
   </body></html>`;
 
-  const { error } = await resend.emails.send({
-    from: FROM_EMAIL,
-    to: ADMIN_EMAIL,
+  const { error } = await getResend().emails.send({
+    from: FROM_EMAIL(),
+    to: ADMIN_EMAIL(),
     subject: `🆕 New Consultation: ${lead.treatment} — ${lead.name}`,
     html,
   });
@@ -136,16 +141,16 @@ export async function sendCustomerConfirmation(lead) {
 
         <div class="contact-section">
           <p style="font-size:11px;letter-spacing:2px;color:#c9a84c;text-transform:uppercase;margin-bottom:8px">Get in Touch</p>
-          <p>${CLINIC_PHONE}</p>
-          <p>${CLINIC_ADDRESS}</p>
+          <p>${CLINIC_PHONE()}</p>
+          <p>${CLINIC_ADDRESS()}</p>
         </div>
       </div>
       <div class="footer">SKYNCLIN AESTHETICS &nbsp;&bull;&nbsp; YOUR BEAUTY, OUR EXPERTISE</div>
     </div>
   </body></html>`;
 
-  const { error } = await resend.emails.send({
-    from: FROM_EMAIL,
+  const { error } = await getResend().emails.send({
+    from: FROM_EMAIL(),
     to: lead.email,
     subject: `Your SkynClin Consultation — ${lead.treatment}`,
     html,
@@ -158,14 +163,14 @@ export async function sendCustomerConfirmation(lead) {
 //  Daily Backup Email (CSV attachment)
 // ─────────────────────────────────────────────────────────────────────────────
 export async function sendBackupEmail(csvContent, date, count) {
-  if (!process.env.RESEND_API_KEY || !ADMIN_EMAIL) {
+  if (!process.env.RESEND_API_KEY || !ADMIN_EMAIL()) {
     console.warn('[email] Skipping backup email — RESEND_API_KEY or ADMIN_EMAIL not set.');
     return;
   }
 
-  const { error } = await resend.emails.send({
-    from: FROM_EMAIL,
-    to: ADMIN_EMAIL,
+  const { error } = await getResend().emails.send({
+    from: FROM_EMAIL(),
+    to: ADMIN_EMAIL(),
     subject: `📊 SkynClin Daily Backup — ${date} (${count} leads)`,
     html: `
       <div style="font-family:sans-serif;max-width:500px;margin:32px auto;padding:24px;border:1px solid #e8dfc0;border-top:4px solid #c9a84c;">
