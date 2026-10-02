@@ -82,7 +82,7 @@ const HomePage = () => {
                 <div className="hero-container">
                     <div className="hero-content-wrapper">
                         <p style={{ fontSize: '0.90rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--color-text-light)', marginBottom: '0.5rem', fontFamily: 'var(--font-body)' }}>Est 2022</p>
-                        <h3 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. <br /> Laser and Aesthetics <strong>Staines</strong></h3>
+                        <h1 className="hero-title">A Little <strong>Luxury</strong> for Your Skin. <br /> Laser and Aesthetics <strong>Staines</strong></h1>
 
                         {/* Desktop Description */}
                         <p className="hero-description desktop-only">
