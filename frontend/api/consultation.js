@@ -5,19 +5,13 @@
  * Responsibilities:
  *  1. Validate all required fields
  *  2. Save the lead to MongoDB Atlas
- *  3. Send branded HTML notification email to admin (via Resend)
- *  4. Optionally send confirmation email to the customer
  *
- * This file is a Vercel Serverless Function — it runs on Vercel's
- * Node.js runtime, not in the browser.
+ * Emails are sent client-side via EmailJS (@emailjs/browser) — no backend
+ * email dependency. This file is a Vercel Serverless Function.
  */
 
 import { connectDB } from '../lib/db.js';
 import Lead from '../lib/models/Lead.js';
-import {
-  sendAdminNotification,
-  sendCustomerConfirmation,
-} from '../lib/email.js';
 
 // ── Simple in-memory rate limiter (resets on cold start) ─────────────────────
 // For higher traffic, replace with Upstash Redis (@upstash/ratelimit).
@@ -100,17 +94,6 @@ export default async function handler(req, res) {
       treatment,
       message: message ? message.trim() : '',
     });
-
-    // ── Emails (fire-and-forget — don't block the response) ───────────────
-    sendAdminNotification(newLead).catch((err) =>
-      console.error('[consultation] Admin email failed:', err.message)
-    );
-
-    if (process.env.SEND_CUSTOMER_CONFIRMATION === 'true') {
-      sendCustomerConfirmation(newLead).catch((err) =>
-        console.error('[consultation] Customer confirmation failed:', err.message)
-      );
-    }
 
     return res.status(201).json({
       success: true,

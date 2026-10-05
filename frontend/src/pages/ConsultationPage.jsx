@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { sendAdminNotification, sendCustomerConfirmation } from '../../lib/email.js';
 
 const ConsultationPage = () => {
     const location = useLocation();
@@ -52,7 +53,8 @@ const ConsultationPage = () => {
         setError('');
 
         try {
-            const payload = {
+            // Build the lead object — sent directly via EmailJS, no backend needed
+            const lead = {
                 name: formData.fullName,
                 email: formData.email,
                 phone: formData.phone,
@@ -61,28 +63,24 @@ const ConsultationPage = () => {
                     formData.message,
                     formData.preferredDate ? `Preferred Date: ${formData.preferredDate}` : '',
                     formData.preferredTime ? `Preferred Time: ${formData.preferredTime}` : ''
-                ].filter(Boolean).join(' | ')
+                ].filter(Boolean).join(' | '),
+                _id: `SKN-${Date.now()}`,     // client-side reference ID
+                createdAt: new Date().toISOString(),
+                status: 'new',
             };
 
-            const response = await fetch('/api/consultation', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || `Server error: ${response.status}`);
-            }
+            // Send both emails directly from the browser via EmailJS
+            await Promise.all([
+                sendAdminNotification(lead),
+                sendCustomerConfirmation(lead),
+            ]);
 
             setIsSubmitted(true);
         } catch (err) {
-            console.error('[ConsultationPage] Submission error:', err.message);
-            setError(err.message.includes('Failed to fetch')
-                ? 'Unable to connect to the server. Please check your connection or try again later.'
-                : `Submission failed: ${err.message}`
-            );
+            // EmailJS errors are {status, text} objects — not standard Error objects
+            const errMsg = err?.text || err?.message || (typeof err === 'string' ? err : JSON.stringify(err));
+            console.error('[ConsultationPage] Submission error:', errMsg, err);
+            setError(`Submission failed: ${errMsg}. Please try again or call us directly.`);
         } finally {
             setIsLoading(false);
         }
@@ -170,7 +168,7 @@ const ConsultationPage = () => {
                                         style={{ width: '100%', maxWidth: '300px' }}
                                         disabled={isLoading}
                                     >
-                                        {isLoading ? 'Submitting...' : 'Book Free Consultation'}
+                                        {isLoading ? 'Sending...' : 'Book Free Consultation'}
                                     </button>
                                 </div>
                             </form>

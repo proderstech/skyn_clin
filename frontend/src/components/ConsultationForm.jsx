@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { sendAdminNotification, sendCustomerConfirmation } from '../../lib/email.js';
 
 /**
  * ConsultationForm Component
  * A professional lead capture form for aesthetics treatments.
+ * Emails are sent client-side via EmailJS — no backend email dependency.
  */
 const ConsultationForm = () => {
     const [formData, setFormData] = useState({
@@ -23,8 +25,7 @@ const ConsultationForm = () => {
         setStatus({ type: 'loading', message: 'Sending your request to our experts...' });
 
         try {
-            // /api is proxied to Express backend during local dev (see vite.config.js)
-            // and handled by Vercel Serverless Functions in production.
+            // 1️⃣ Save lead to MongoDB via serverless API
             const response = await fetch('/api/consultation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -34,10 +35,25 @@ const ConsultationForm = () => {
             const data = await response.json();
 
             if (!response.ok) {
-                // Show server-side error message if available
                 throw new Error(data.message || `Server error: ${response.status}`);
             }
-            
+
+            // 2️⃣ Send emails directly from browser via EmailJS (fire-and-forget)
+            const lead = {
+                ...formData,
+                _id: data.data?.id || '',
+                createdAt: new Date().toISOString(),
+                status: 'new',
+            };
+
+            sendAdminNotification(lead).catch((err) =>
+                console.error('[ConsultationForm] Admin email failed:', err.message)
+            );
+
+            sendCustomerConfirmation(lead).catch((err) =>
+                console.error('[ConsultationForm] Customer confirmation failed:', err.message)
+            );
+
             setStatus({ type: 'success', message: 'Thank you! Your journey to radiance begins now.' });
             setFormData({ name: '', email: '', phone: '', treatment: '', message: '' });
         } catch (error) {
@@ -45,6 +61,7 @@ const ConsultationForm = () => {
             setStatus({ type: 'error', message: `Error: ${error.message}. Please try again or call us.` });
         }
     };
+
 
     return (
         <section className="consultation-form-section glass-card">
