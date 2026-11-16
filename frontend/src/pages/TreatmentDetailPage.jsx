@@ -1,25 +1,20 @@
 import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 
-import laserHairHero from '../assets/laser-hair-removal-hero.jpg';
-import laserHairContent from '../assets/laser-hair-removal-content.jpg';
-import electrolysisHero from '../assets/electrolysis-hero.jpg';
-import electrolysisContent from '../assets/electrolysis-content.jpg';
-import skinTagHero from '../assets/skin-tag-dpn-hero.jpg';
-import skinTagContent from '../assets/skin-tag-dpn-content.jpg';
-import pigmentationHero from '../assets/pigmentation-scar-hero.jpg';
-import pigmentationContent from '../assets/pigmentation-scar-content.jpg';
-import skinTighteningHero from '../assets/skin-tightening-hero.jpg';
-import skinTighteningContent from '../assets/skin-tightening-content.jpg';
-import backRejuvenationHero from '../assets/back-rejuvenation-hero.jpg';
-import backRejuvenationContent from '../assets/back-rejuvenation-content.jpg';
+import hairRemovalImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Hair_Removal.jpg';
+import electrolysisImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Electrolysis.jpg';
+import skinTagImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Skin_Tag_DPN_Removal.jpg';
+import pigmentationImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Pigmentation_Scarring.jpg';
+import skinTighteningImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Skin_Tightening.jpg';
+import backRejuvenationImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Back_Rejuvenation.jpg';
+import signatureFacialImg from '../assets/SKYNCLIN_Original_Seven_Images/SKYNCLIN_Original_Signature_Mixology_Facial.jpg';
 
 const treatmentsData = {
     'hair-removal': {
         title: 'Hair Removal',
         category: 'Hair Removal',
-        heroImage: laserHairHero,
-        contentImage: laserHairContent,
+        heroImage: hairRemovalImg,
+        contentImage: hairRemovalImg,
         intro: 'Advanced laser technology for safe, effective, and long-lasting hair reduction on all skin types.',
         description: [
             'Say goodbye to the hassle of constant shaving, painful waxing, and frustrating ingrown hairs. Our medical-grade Laser Hair Removal provides a permanent solution to unwanted hair, delivering smooth, flawless skin.',
@@ -37,8 +32,8 @@ const treatmentsData = {
     'electrolysis': {
         title: 'Electrolysis',
         category: 'Permanent Hair Removal',
-        heroImage: electrolysisHero,
-        contentImage: electrolysisContent,
+        heroImage: electrolysisImg,
+        contentImage: electrolysisImg,
         intro: 'The only FDA-approved method for permanent hair removal, suitable for all hair colors and types.',
         description: [
             'Electrolysis remains the gold standard and the only method recognized by the FDA and the American Medical Association as permanent hair removal. It is incredibly versatile and effective for everyone, regardless of skin tone or hair color.',
@@ -56,8 +51,8 @@ const treatmentsData = {
     'skin-tag-dpn-removal': {
         title: 'Skin Tag and DPN Removal',
         category: 'Blemish Removal',
-        heroImage: skinTagHero,
-        contentImage: skinTagContent,
+        heroImage: skinTagImg,
+        contentImage: skinTagImg,
         intro: 'Safe and precise removal of skin tags, DPN, and minor skin blemishes for a smooth complexion.',
         description: [
             'Skin tags, Dermatosis Papulosa Nigra (DPN), and other benign skin lesions are incredibly common but can often be a source of physical discomfort or cosmetic concern. Our clinic offers safe, quick, and highly effective removal procedures.',
@@ -75,8 +70,8 @@ const treatmentsData = {
     'pigmentation-and-scarring': {
         title: 'Pigmentation and Scarring',
         category: 'Skin Tone Correction',
-        heroImage: pigmentationHero,
-        contentImage: pigmentationContent,
+        heroImage: pigmentationImg,
+        contentImage: pigmentationImg,
         intro: 'Targeted treatments to fade dark spots, even out skin tone, and reduce the appearance of scarring.',
         description: [
             'Uneven skin tone, sun damage, post-inflammatory hyperpigmentation, and stubborn scars can significantly impact your complexion\'s clarity. Our targeted treatments are designed to break down excess pigment and stimulate tissue regeneration.',
@@ -94,8 +89,8 @@ const treatmentsData = {
     'skin-tightening': {
         title: 'Skin Tightening',
         category: 'Anti-Aging',
-        heroImage: skinTighteningHero,
-        contentImage: skinTighteningContent,
+        heroImage: skinTighteningImg,
+        contentImage: skinTighteningImg,
         intro: 'Non-invasive treatments to stimulate collagen, firm sagging skin, and restore youthful contours.',
         description: [
             'As the skin ages, the depletion of collagen and elastin fibers leads to laxity, fine lines, and a loss of facial definition. Our advanced skin tightening treatments offer a non-surgical solution to lift and firm the skin.',
@@ -113,8 +108,8 @@ const treatmentsData = {
     'back-rejuvenation': {
         title: 'Back Rejuvenation',
         category: 'Body Care',
-        heroImage: backRejuvenationHero,
-        contentImage: backRejuvenationContent,
+        heroImage: backRejuvenationImg,
+        contentImage: backRejuvenationImg,
         intro: 'Comprehensive care for the back, addressing blemishes, congestion, and uneven texture for clear, glowing skin.',
         description: [
             'The back is an often-neglected area that can suffer from congestion, breakouts ("bacne"), dry skin, and uneven texture. Our Back Rejuvenation treatment, often referred to as a "bacial," provides the intensive care this hard-to-reach area needs.',
@@ -132,8 +127,8 @@ const treatmentsData = {
     'signature-mixology-facial': {
         title: 'Signature Mixology Facial',
         category: 'Skin Treatments',
-        heroImage: skinTighteningHero,
-        contentImage: skinTighteningContent,
+        heroImage: signatureFacialImg,
+        contentImage: signatureFacialImg,
         intro: 'Discover the art of beautifully balanced skin with our Signature Mixology Facial – a luxurious treatment designed to restore radiance, refine texture and leave you feeling completely rejuvenated.',
         description: [
             'Your experience begins with professional microdermabrasion, gently exfoliating the skin to remove dead skin cells, smooth uneven texture and reveal a brighter, healthier-looking complexion.',

@@ -4,119 +4,151 @@ import { Link } from 'react-router-dom';
 const ServicesPage = () => {
     const serviceCategories = [
         {
+            category: "Signature Facials",
+            options: [
+                { name: "Mixology Facial", price: "£44 / Course of 3: £120", duration: "1 hr" },
+                { name: "Microdermabrasion", price: "£40 / Course of 3: £114", duration: "30 min" },
+                { name: "Hydrafacial", price: "£75 / Course of 3: £210", duration: "1 hr" },
+                { name: "Dermaplaning", price: "£35 / Course of 3: £126", duration: "50 min" },
+                { name: "Blueberry Bliss Facial", price: "£70 / Course of 3: £204", duration: "1 hr" },
+                { name: "Pumpkin Renewal Facial", price: "£70 / Course of 3: £204", duration: "1 hr" },
+                { name: "Glass Skin Ritual", price: "£80 / Course of 3: £210", duration: "1 hr" },
+                { name: "Velvet Skin Facial", price: "£65 / Course of 3: £174", duration: "1 hr" },
+                { name: "Sculpt & Glow Facial", price: "£80 / Course of 3: £210", duration: "1 hr" },
+            ]
+        },
+        {
+            category: "Advanced Skin Treatments",
+            options: [
+                { name: "Dermapen", price: "£85 / Course of 3: £245", duration: "1 hr" },
+                { name: "Dermapen with Infini", price: "£95 / Course of 3: £270", duration: "1 hr" },
+                { name: "Dermapen with Exosomes", price: "£125", duration: "1 hr" },
+                { name: "Dermaroller", price: "£95 / Course of 3: £255", duration: "1 hr 15 min" },
+                { name: "Bio-Spicule", price: "£150 / Course of 3: £350", duration: "30 min" },
+            ]
+        },
+        {
+            category: "Chemical Peels & Pigmentation",
+            options: [
+                { name: "Mesoestetic Cosmelan Peel", price: "£800", duration: "1 hr 30 min" },
+                { name: "DermaQuest Peel", price: "£85 / Course of 3: £225", duration: "45 min" },
+                { name: "Superblend Peel", price: "£150", duration: "45 min" },
+                { name: "Bio-RePeel", price: "£119", duration: "45 min" },
+                { name: "PRX-T33", price: "£89", duration: "45 min" },
+            ]
+        },
+        {
+            category: "Skin Boosters & Polynucleotides",
+            options: [
+                { name: "Profhilo", price: "£150 / Course of 3: £360", duration: "1 hr 15 min" },
+                { name: "Rejuran", price: "£160", duration: "1 hr 15 min" },
+                { name: "Plinest", price: "£129", duration: "1 hr 15 min" },
+                { name: "Aquabooster", price: "£84 / Course of 3: £327", duration: "1 hr 30 min" },
+                { name: "Ejal40", price: "£120 / Course of 3: £210", duration: "30 min" },
+                { name: "Plinest Eye", price: "£109 / Course of 3: £297", duration: "30 min" },
+                { name: "Lumi Eye", price: "£85 / Course of 3: £236", duration: "30 min" },
+                { name: "Iluma Luna", price: "£85 / Course of 3: £237", duration: "30 min" },
+                { name: "Infini Eye Booster", price: "£109 / Course of 3: £297", duration: "30 min" },
+            ]
+        },
+        {
+            category: "Skin Tightening & Lifting",
+            options: [
+                { name: "HIFU - 1 Area", price: "£75", duration: "45 min" },
+                { name: "HIFU - 2 Areas", price: "£120", duration: "1 hr" },
+                { name: "Radio Frequency Facial", price: "£58 / Course of 3: £156", duration: "1 hr 30 min" },
+                { name: "Premium Radio Frequency Facial", price: "£75 / Course of 3: £210", duration: "1 hr 30 min" },
+                { name: "Laser Skin Tightening", price: "£79", duration: "45 min" },
+            ]
+        },
+        {
+            category: "Advanced Blemish Removal",
+            options: [
+                { name: "Skin Tag Removal", price: "From £49", duration: "30 min" },
+                { name: "Mole Removal", price: "From £120", duration: "1 hr" },
+                { name: "Thread Vein Removal", price: "From £89", duration: "1 hr 5 min" },
+                { name: "DPN Removal", price: "From £39", duration: "30 min" },
+                { name: "Milia Removal", price: "From £49", duration: "30 min" },
+            ]
+        },
+        {
+            category: "Anti-Wrinkle & Dermal Fillers",
+            options: [
+                { name: "Anti-Wrinkle - 1 Area", price: "£130", duration: "30 min" },
+                { name: "Anti-Wrinkle - 2 Areas", price: "£140", duration: "30 min" },
+                { name: "Anti-Wrinkle - 3 Areas", price: "£150", duration: "30 min" },
+                { name: "Lip Filler - 1 ml", price: "£119", duration: "30 min" },
+                { name: "Marionette Line Filler - 1 ml", price: "£150", duration: "30 min" },
+                { name: "Chin Filler - 1 ml", price: "£120", duration: "30 min" },
+                { name: "Nasolabial Folds Filler - 1 ml", price: "£150", duration: "30 min" },
+            ]
+        },
+        {
+            category: "Electrolysis Hair Removal",
+            options: [
+                { name: "Electrolysis - up to 5 minutes", price: "£10", duration: "15 min" },
+                { name: "Electrolysis - 15 minutes", price: "£27", duration: "15 min" },
+                { name: "Electrolysis - 30 minutes", price: "£34.50", duration: "30 min" },
+                { name: "Electrolysis - 60 minutes", price: "£67", duration: "1 hr" },
+            ]
+        },
+        {
+            category: "Back Treatments",
+            options: [
+                { name: "Bio-Spicule - Full Back", price: "£175", duration: "1 hr" },
+                { name: "Chemical Peel - Full Back", price: "£93", duration: "45 min" },
+                { name: "Microdermabrasion - Full Back", price: "£27", duration: "30 min" },
+            ]
+        },
+        {
             category: "Laser Hair Removal - Face",
             options: [
-                { name: "Upperlip", price: "£10 / Course of 3: £24", duration: "15 min" },
+                { name: "Upper lip", price: "£10 / Course of 3: £24", duration: "15 min" },
                 { name: "Chin", price: "£10 / Course of 3: £24", duration: "15 min" },
-                { name: "Midbrow", price: "£7 / Course of 3: £17", duration: "15 min" },
-                { name: "Side Burn", price: "£15 / Course of 3: £38", duration: "15 min" },
+                { name: "Mid-brow", price: "£7 / Course of 3: £17", duration: "15 min" },
+                { name: "Sideburns", price: "£15 / Course of 3: £38", duration: "15 min" },
                 { name: "Neck", price: "£15 / Course of 3: £38", duration: "30 min" },
                 { name: "Cheeks", price: "£15 / Course of 3: £38", duration: "15 min" },
                 { name: "Ears", price: "£8 / Course of 3: £19.50", duration: "30 min" },
                 { name: "Jawline", price: "£15 / Course of 3: £38", duration: "30 min" },
-                { name: "Female Beard Area", price: "£32 / Course of 3: £78", duration: "30 min" },
-                { name: "Full Face incl Forehead", price: "£35 / Course of 3: £87", duration: "30 min" },
+                { name: "Female beard area", price: "£32 / Course of 3: £78", duration: "30 min" },
+                { name: "Full face including forehead", price: "£35 / Course of 3: £87", duration: "30 min" },
             ]
         },
         {
             category: "Laser Hair Removal - Upper Body",
             options: [
-                { name: "Full Arms", price: "£40 / Course of 3: £96", duration: "30 min" },
+                { name: "Full arms", price: "£40 / Course of 3: £96", duration: "30 min" },
                 { name: "Underarms", price: "£23 / Course of 3: £45", duration: "30 min" },
                 { name: "Chest", price: "£42 / Course of 3: £98", duration: "30 min" },
                 { name: "Stomach", price: "£42 / Course of 3: £98", duration: "45 min" },
-                { name: "Full Back", price: "£63 / Course of 3: £151", duration: "55 min" },
-                { name: "Lower Back", price: "£38 / Course of 3: £96", duration: "30 min" },
-                { name: "Belly Box", price: "£15 / Course of 3: £38", duration: "15 min" },
+                { name: "Full back", price: "£63 / Course of 3: £151", duration: "55 min" },
+                { name: "Lower back", price: "£38 / Course of 3: £96", duration: "30 min" },
+                { name: "Belly box", price: "£15 / Course of 3: £38", duration: "15 min" },
                 { name: "Nipples", price: "£15 / Course of 3: £38", duration: "15 min" },
             ]
         },
         {
             category: "Laser Hair Removal - Lower Body",
             options: [
-                { name: "Full Legs", price: "£60 / Course of 3: £156", duration: "45 min" },
-                { name: "Half Legs", price: "£38 / Course of 3: £105", duration: "45 min" },
+                { name: "Full legs", price: "£60 / Course of 3: £156", duration: "45 min" },
+                { name: "Half legs", price: "£38 / Course of 3: £105", duration: "45 min" },
                 { name: "Feet", price: "£10 / Course of 3: £21", duration: "30 min" },
-                { name: "Bikini Line", price: "£25 / Course of 3: £60", duration: "30 min" },
+                { name: "Bikini line", price: "£25 / Course of 3: £60", duration: "30 min" },
                 { name: "Buttocks", price: "£32 / Course of 3: £84", duration: "30 min" },
-                { name: "Brazillian Extended", price: "£42 / Course of 3: £114", duration: "30 min" },
-                { name: "Hollywood Extended", price: "£45 / Course of 3: £114", duration: "30 min" },
+                { name: "Brazilian extended", price: "£42 / Course of 3: £114", duration: "30 min" },
+                { name: "Hollywood extended", price: "£45 / Course of 3: £114", duration: "30 min" },
             ]
         },
         {
-            category: "Laser Hair Removal - Full Body/Packages",
+            category: "Laser Hair Removal - Packages",
             options: [
-                { name: "Full Body", price: "£120 / Course of 3: £255", duration: "2 hr 30 min" },
-                { name: "Full Body with Face", price: "£150 / Course of 3: £315", duration: "2 hr 45 min" },
-                { name: "Full Legs Arms Underarms", price: "£95 / Course of 3: £240", duration: "2 hr" },
-                { name: "Full Arms Legs Underarms Any Bikini", price: "£100 / Course of 3: £245", duration: "2 hr 15 min" },
-                { name: "Half Legs Underarms Any Bikini", price: "£85 / Course of 3: £219", duration: "1 hr 45 min" },
-                { name: "Half Legs Arms Underarms Any Bikini", price: "£90 / Course of 3: £228", duration: "2 hr" },
-            ]
-        },
-        {
-            category: "Skin Treatments",
-            options: [
-                { name: "Mixology Facial", price: "£44 / Course of 3: £120", duration: "1 hr" },
-                { name: "Radio Frequency Facial", price: "£58 / Course of 3: £162", duration: "1 hr 30 min" },
-                { name: "Premium Facial RF Micro LED", price: "£75 / Course of 3: £204", duration: "1 hr 30 min" },
-                { name: "Acne Facial", price: "£48 / Course of 3: £126", duration: "45 min" },
-                { name: "Hydro-Dermafacial", price: "£75 / Course of 3: £204", duration: "1 hr" },
-                { name: "Dermaplaning Facial", price: "£35", duration: "50 min" },
-                { name: "Microdermabrasion", price: "£40", duration: "30 min" },
-                { name: "Back Microdermabrasion", price: "£35", duration: "30 min" },
-                { name: "Cosmelan Chemical Peel", price: "£800", duration: "1 hr 30 min" },
-                { name: "Dermapen", price: "£85 / Course of 3: £245", duration: "1 hr" },
-                { name: "Dermaroller", price: "£110 / Course of 3: £290", duration: "1 hr 15 min" },
-                { name: "Cprof Solution with Dermapen", price: "£95 / Course of 3: £270", duration: "1 hr" },
-            ]
-        },
-        {
-            category: "Injectables",
-            options: [
-                { name: "Profhilo", price: "£150", duration: "1 hr 15 min" },
-                { name: "Rejuran", price: "£160", duration: "1 hr 15 min" },
-                { name: "Plinest", price: "£129", duration: "1 hr 15 min" },
-                { name: "Aquabooster", price: "£84", duration: "1 hr 30 min" },
-                { name: "Plinest Eye", price: "£109", duration: "30 min" },
-                { name: "Lumi Eye", price: "£85", duration: "30 min" },
-                { name: "Polynucleotide Eye", price: "£129", duration: "30 min" },
-                { name: "Anti Wrinkle 1 Area", price: "£130", duration: "30 min" },
-                { name: "Anti Wrinkle 2 Area", price: "£140", duration: "30 min" },
-                { name: "Anti Wrinkle 3 Area", price: "£150", duration: "30 min" },
-                { name: "Lip Filler 1ML", price: "£119", duration: "30 min" },
-                { name: "Marionette Line Filler 1ML", price: "£150", duration: "30 min" },
-                { name: "Chin Filler 1ML", price: "£120", duration: "30 min" },
-                { name: "Nasolabial Folds Filler 1ML", price: "£150", duration: "30 min" },
-            ]
-        },
-        {
-            category: "Electrolysis",
-            options: [
-                { name: "Up to 5 Minutes", price: "£10", duration: "15 min" },
-                { name: "15 Minutes", price: "£27", duration: "15 min" },
-                { name: "30 Minutes", price: "£34.50", duration: "30 min" },
-                { name: "60 Minutes", price: "£67", duration: "1 hr" },
-                { name: "Skin Tag Removal", price: "From £49", duration: "30 min" },
-                { name: "Mole Removal", price: "From £89", duration: "1 hr" },
-                { name: "Thread Vein Removal", price: "From £89", duration: "1 hr 5 min" },
-                { name: "Dermatosis Papulosa Nigra Removal", price: "From £39", duration: "30 min" },
-            ]
-        },
-        {
-            category: "New Additional Skin Treatments",
-            options: [
-                { name: "HIFU 1 x Area", price: "£75", duration: "45 min" },
-                { name: "HIFU 2 x Area", price: "£120", duration: "1 hr" },
-                { name: "Bio-Spicule", price: "£150", duration: "30 min" },
-                { name: "Superblend Peel", price: "£150", duration: "45 min" },
-                { name: "Dermaquest Pumpkin Peel", price: "£85", duration: "45 min" },
-                { name: "Dermaquest Melaquest Peel", price: "£85", duration: "45 min" },
-                { name: "Dermaquest TCA Peel", price: "£85", duration: "45 min" },
-                { name: "Bio-Repeel Face", price: "£119", duration: "45 min" },
-                { name: "Bio Repeel Body", price: "£175", duration: "1 hr" },
-                { name: "PRXT33 Peel", price: "£89", duration: "45 min" },
-                { name: "Laser Skin Tightening - Medium Area", price: "£79", duration: "45 min" },
+                { name: "Full body", price: "£120 / Course of 3: £255", duration: "2 hr 30 min" },
+                { name: "Full body with face", price: "£150 / Course of 3: £315", duration: "2 hr 45 min" },
+                { name: "Full legs, arms & underarms", price: "£95 / Course of 3: £240", duration: "2 hr" },
+                { name: "Full arms, legs, underarms & any bikini", price: "£100 / Course of 3: £245", duration: "2 hr 15 min" },
+                { name: "Half legs, underarms & any bikini", price: "£85 / Course of 3: £219", duration: "1 hr 45 min" },
+                { name: "Half legs, arms, underarms & any bikini", price: "£90 / Course of 3: £228", duration: "2 hr" },
             ]
         },
         {
