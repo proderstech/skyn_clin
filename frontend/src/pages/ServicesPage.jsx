@@ -185,11 +185,11 @@ const ServicesPage = () => {
                                 {category.options.map((option, optIdx) => (
                                     <li key={optIdx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px 0', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
                                         <div style={{ flex: 1 }}>
-                                            <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '500', color: 'var(--color-text, #333)' }}>{option.name}</h4>
+                                            <h4 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '600', color: '#111' }}>{option.name}</h4>
                                             <span style={{ fontSize: '0.85rem', color: 'var(--color-text-light, #777)', marginTop: '4px', display: 'inline-block' }}>{option.duration}</span>
                                         </div>
                                         <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', gap: '15px' }}>
-                                            <span style={{ fontWeight: '600', fontSize: '1.1rem', color: 'var(--color-text, #333)' }}>{option.price}</span>
+                                            <span style={{ fontWeight: '500', fontSize: '0.9rem', color: 'var(--color-text, #333)' }}>{option.price}</span>
                                             <Link to="/consultation" state={{ serviceCategory: category.category }} className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.8rem' }}>Book</Link>
                                         </div>
                                     </li>
